@@ -107,7 +107,8 @@
       ],
       "merge_group": null,
       "icon": "box",
-      "tone": "cy"
+      "tone": "cy",
+      "last_updated_kind": "file-mtime"
     },
     {
       "id": "sap-codes",
@@ -127,7 +128,8 @@
       ],
       "merge_group": null,
       "icon": "code",
-      "tone": "in"
+      "tone": "in",
+      "last_updated_kind": "file-mtime"
     },
     {
       "id": "stock-movement-live",
@@ -148,7 +150,8 @@
       ],
       "merge_group": "movement",
       "icon": "chart",
-      "tone": "cy"
+      "tone": "cy",
+      "last_updated_kind": "file-mtime"
     },
     {
       "id": "warehouse-dashboard-excel",
@@ -168,7 +171,8 @@
       ],
       "merge_group": "movement",
       "icon": "sheet",
-      "tone": "gr"
+      "tone": "gr",
+      "last_updated_kind": "file-mtime"
     },
     {
       "id": "shipments-report",
@@ -188,7 +192,8 @@
       ],
       "merge_group": null,
       "icon": "truck",
-      "tone": "cy"
+      "tone": "cy",
+      "last_updated_kind": "file-mtime"
     },
     {
       "id": "salary-calculator",
@@ -208,7 +213,8 @@
       ],
       "merge_group": "salary",
       "icon": "calc",
-      "tone": "cy"
+      "tone": "cy",
+      "last_updated_kind": "file-mtime"
     },
     {
       "id": "overtime-app",
@@ -228,7 +234,8 @@
       ],
       "merge_group": "salary",
       "icon": "clock",
-      "tone": "gr"
+      "tone": "gr",
+      "last_updated_kind": "file-mtime"
     },
     {
       "id": "overtime-excel",
@@ -248,7 +255,8 @@
       ],
       "merge_group": "salary",
       "icon": "upload",
-      "tone": "in"
+      "tone": "in",
+      "last_updated_kind": "file-mtime"
     },
     {
       "id": "projects-map",
@@ -268,7 +276,8 @@
       ],
       "merge_group": null,
       "icon": "nodes",
-      "tone": "in"
+      "tone": "in",
+      "last_updated_kind": "file-mtime"
     },
     {
       "id": "github-report",
@@ -288,7 +297,8 @@
       ],
       "merge_group": null,
       "icon": "github",
-      "tone": "cy"
+      "tone": "cy",
+      "last_updated_kind": "file-mtime"
     },
     {
       "id": "calendar-prayer",
@@ -306,7 +316,8 @@
       "links_to": [],
       "merge_group": null,
       "icon": "calendar",
-      "tone": "cy"
+      "tone": "cy",
+      "last_updated_kind": "file-mtime"
     },
     {
       "id": "receipts-archive",
@@ -326,7 +337,8 @@
       ],
       "merge_group": null,
       "icon": "inbox",
-      "tone": "am"
+      "tone": "am",
+      "last_updated_kind": null
     },
     {
       "id": "ncr-form",
@@ -347,7 +359,8 @@
       ],
       "merge_group": null,
       "icon": "alert",
-      "tone": "am"
+      "tone": "am",
+      "last_updated_kind": null
     }
   ],
   "cards": [
@@ -441,5 +454,7 @@
       "file": "AGENT_GUIDE.md",
       "purpose_ar": "شرح قصير لأي وكيل يقرا المنيفست"
     }
-  ]
+  ],
+  "last_updated_note_ar": "last_updated = وقت آخر تعديل على ملف الصفحة (HTTP Last-Modified) وقت بناء المنيفست 2026-12-31، مش تاريخ تحديث الأداة نفسها. الواجهة بتعرض «آخر تحديث غير معروف»، والمنيفست بس هو اللي فيه القيمة مع وسم تقديري.",
+  "last_updated_note_en": "last_updated is the page file's HTTP Last-Modified captured at build time (2026-12-31), not the tool's own update time. The UI shows 'Last update unknown'; only the manifest carries the estimate."
 }

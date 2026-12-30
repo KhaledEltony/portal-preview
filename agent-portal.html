@@ -27,6 +27,8 @@ td.id{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;col
 .draft{color:var(--amber);background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.26)}
 .waiting{color:var(--cyan);background:rgba(0,210,255,.10);border:1px solid rgba(0,210,255,.24)}
 .archived{color:var(--muted);background:rgba(255,255,255,.06);border:1px solid var(--border)}
+.est{font-size:9px;font-weight:800;color:var(--dim);border:1px solid var(--border);border-radius:6px;padding:0 5px;white-space:nowrap}
+.note{font-size:11.5px;font-weight:600;color:var(--amber);border:1px solid rgba(245,158,11,.26);background:rgba(245,158,11,.08);border-radius:12px;padding:10px 12px;margin:16px 0 0}
 .mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10.5px;color:var(--dim)}
 .crumb{display:flex;gap:10px;flex-wrap:wrap;font-size:11px;font-weight:700;margin-bottom:16px}
 h2{font-size:13px;font-weight:800;margin:22px 0 8px;color:var(--ink)}
@@ -40,10 +42,11 @@ ul{margin:0;padding-inline-start:18px;font-size:12px;color:var(--muted)}
   <p class="sub">جدول مجرد لكل نظام: ID ثابت، التصنيف، الحالة، آخر تحديث، لينك الدخول، والعلاقات. المصدر: portal-data.json</p>
   <div class="box">
     <table>
-      <thead><tr><th>ID</th><th>الاسم</th><th>التصنيف</th><th>الحالة</th><th>آخر تحديث</th><th>الدخول</th><th>يرتبط بـ</th><th>الدمج</th></tr></thead>
+      <thead><tr><th>ID</th><th>الاسم</th><th>التصنيف</th><th>الحالة</th><th>آخر تعديل ملف (تقديري)</th><th>الدخول</th><th>يرتبط بـ</th><th>الدمج</th></tr></thead>
       <tbody id="rows"><tr><td colspan="8" class="mono">جارٍ تحميل المنيفست…</td></tr></tbody>
     </table>
   </div>
+  <p class="note">تنبيه: عمود «آخر تعديل ملف» جاي من هيدر Last-Modified للصفحة وقت بناء المنيفست (٣١/١٢/٢٠٢٦) — ده وقت آخر تعديل على الملف، مش تاريخ تحديث الأداة نفسها. لو محتاج تاريخ تحديث حقيقي، لازم ييجي من مصدر الأداة.</p>
   <h2>قواعد الدمج</h2>
   <ul id="merges"></ul>
   <h2>قواعد قراءة المنيفست</h2>
@@ -69,7 +72,7 @@ fetch("portal-data.json",{cache:"no-store"}).then(function(r){return r.json();})
     var links = (s.links_to||[]).map(function(id){ return '<span class="mono">'+esc(id)+'</span>'; }).join(", ") || '<span class="mono">—</span>';
     var entry = s.entry_url ? '<a href="'+esc(s.entry_url)+'" target="_blank" rel="noopener">فتح</a>' : '<span class="mono">غير متاح</span>';
     return '<tr><td class="id">'+esc(s.id)+'</td><td>'+esc(s.name_ar)+'</td><td>'+esc(c.name_ar)+'</td>'+
-      '<td><span class="tag '+esc(s.status)+'">'+esc(s.status)+'</span></td><td>'+dt(s.last_updated)+'</td>'+
+      '<td><span class="tag '+esc(s.status)+'">'+esc(s.status)+'</span></td><td>'+dt(s.last_updated)+(s.last_updated?' <span class="est">تقديري</span>':'')+'</td>'+
       '<td>'+entry+'</td><td>'+links+'</td><td class="mono">'+esc(s.merge_group||"—")+'</td></tr>';
   }).join("");
   document.getElementById("merges").innerHTML = (m.merge_groups||[]).map(function(g){

@@ -41,7 +41,7 @@ p.sub{margin:0 0 18px;font-size:12.5px;font-weight:600;color:var(--muted)}
   <div class="grid" id="tiles"></div>
 
   <div class="sec"><h2>التنبيهات المفتوحة</h2><div id="alerts"></div></div>
-  <div class="sec"><h2>آخر تغييرات (٤٨ ساعة)</h2><div id="changes"></div></div>
+  <div class="sec"><h2>ملفات الأدوات اللي اتلمست في آخر ٤٨ ساعة (تقديري)</h2><div id="changes"></div></div>
   <p class="meta" id="foot">جارٍ التحقق…</p>
 </div>
 <script>
@@ -73,7 +73,7 @@ Promise.all([get(BASE+"data.json").catch(function(){return null;}), get(BASE+"si
   var now=Date.now(), cut=now-48*3600*1000;
   var ch=(m&&m.systems?m.systems:[]).filter(function(s){return s.last_updated && new Date(s.last_updated).getTime()>=cut;});
   $("changes").innerHTML=ch.length?ch.map(function(s){
-    return '<div class="it"><b>'+esc(s.name_ar)+'</b><span>آخر تحديث '+(fmtD(s.last_updated)||NA)+' '+(fmtT(s.last_updated)||"")+'</span></div>';}).join(""):'<div class="it"><b>مفيش تغييرات في آخر ٤٨ ساعة</b><span>آخر تحديثات الأدوات مسجلة في المنيفست</span></div>';
+    return '<div class="it"><b>'+esc(s.name_ar)+'</b><span>الملف اتلمس '+(fmtD(s.last_updated)||NA)+' '+(fmtT(s.last_updated)||"")+' — ده تاريخ الملف، مش تاريخ تحديث الأداة</span></div>';}).join(""):'<div class="it"><b>مفيش ملفات اتلمست في آخر ٤٨ ساعة</b><span>الأدوات زي ما هي</span></div>';
   $("foot").textContent=(live?"آخر تحقق ":"بيانات محفوظة · آخر تحقق ")+((fmtD(d.checkedAt)||NA)+" "+(fmtT(d.checkedAt)||""));
 });
 </script>
