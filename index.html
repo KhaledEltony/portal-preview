@@ -4,12 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>خالد بورتال — مركز القيادة</title>
-<meta name="description" content="خالد بورتال — مركز القيادة: العمليات والأنظمة، الموارد والأدوات، المشاريع والتطوير.">
+<meta name="description" content="مركز قيادة شخصي: أدوات المخازن والرواتب والمشاريع في مكان واحد، ببيانات حقيقية من البورتال اللايف.">
 <meta name="theme-color" content="#0B0F19">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
+
 :root{
   --bg:#0B0F19; --bg2:#070A12; --card:#121826; --card2:#161E2E;
   --border:rgba(255,255,255,.075); --border2:rgba(255,255,255,.14);
@@ -188,7 +189,8 @@ footer b{color:var(--muted);font-weight:700}
 
 /* ============ RESPONSIVE ============ */
 @media(max-width:1080px){
-  .g4{grid-template-columns:repeat(2,1fr)}
+  .g4,.g3{grid-template-columns:repeat(2,1fr)}
+  .focus{grid-template-columns:1fr}
   .strip{grid-template-columns:repeat(2,1fr)}
 }
 @media(max-width:720px){
@@ -196,418 +198,545 @@ footer b{color:var(--muted);font-weight:700}
   .top{padding:14px;border-radius:18px}
   .brand h1{font-size:17px}
   .status{justify-content:flex-start;width:100%}
-  .g4,.g2{grid-template-columns:1fr}
+  .g4,.g3,.g2,.focus{grid-template-columns:1fr}
   .card{min-height:0;padding:14px}
+  footer{flex-direction:column;align-items:flex-start;gap:8px}
+  .crumb{order:3}
   .strip{gap:8px}
   .mk{padding:9px 11px}
   .mk .v{font-size:15px}
   .sechead h2{font-size:12px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ===== additions for manifest-driven build ===== */
+.searchbtn{display:flex;align-items:center;gap:8px;padding:9px 13px;border-radius:14px;border:1px solid var(--border);
+  background:var(--card2);color:var(--muted);font-size:12px;font-weight:700;min-width:210px}
+.searchbtn svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round}
+.searchbtn kbd{margin-inline-start:auto;font:inherit;font-size:10px;font-weight:800;color:var(--dim);
+  border:1px solid var(--border);border-radius:6px;padding:1px 5px}
+.tabs{display:flex;flex-wrap:wrap;gap:3px;background:rgba(255,255,255,.05);border:1px solid var(--border);
+  border-radius:11px;padding:3px;margin:0 0 2px}
+html[data-theme="light"] .tabs{background:rgba(16,24,40,.04)}
+.tabs button{font-size:10px;font-weight:800;padding:5px 9px;border-radius:8px;color:var(--muted);white-space:nowrap}
+.tabs button[aria-pressed="true"]{background:rgba(0,210,255,.16);color:var(--cyan)}
+.focus{margin-top:14px;display:grid;gap:12px;grid-template-columns:repeat(2,1fr)}
+.focus .fc{padding:14px 16px;border-radius:18px;border:1px solid rgba(245,158,11,.28);
+  background:linear-gradient(160deg,rgba(245,158,11,.10),rgba(18,24,38,.55));display:flex;flex-direction:column;gap:8px}
+html[data-theme="light"] .focus .fc{background:linear-gradient(160deg,rgba(245,158,11,.10),#fff)}
+.focus .fc h4{margin:0;font-size:12px;font-weight:800;display:flex;align-items:center;gap:7px;color:var(--amber)}
+.focus .fc ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+.focus .fc li{font-size:11.5px;font-weight:600;color:var(--ink);display:flex;gap:6px}
+.focus .fc li b{font-weight:800}
+.focus .fc li span{color:var(--muted);font-weight:600}
+.meta{font-size:9.5px;font-weight:600;color:var(--dim);margin-top:2px}
+.sect-src{font-size:9.5px;font-weight:600;color:var(--dim);margin-inline-start:auto}
+.palette{position:fixed;z-index:60;inset-inline:0;top:8vh;margin:0 auto;width:min(560px,calc(100% - 28px));
+  background:var(--card);border:1px solid var(--border2);border-radius:20px;padding:12px;
+  box-shadow:0 30px 80px rgba(0,0,0,.6);display:none}
+.palette.on{display:block}
+.palette input{width:100%;padding:11px 13px;border-radius:12px;border:1px solid var(--border);
+  background:var(--card2);color:var(--ink);font:inherit;font-size:13px;font-weight:700}
+.palette input:focus{outline:2px solid var(--cyan);outline-offset:1px}
+.palette .res{margin-top:9px;max-height:52vh;overflow:auto;display:flex;flex-direction:column;gap:5px}
+.palette .r{display:flex;align-items:center;gap:9px;padding:9px 11px;border-radius:11px;border:1px solid transparent}
+.palette .r:hover,.palette .r.sel{border-color:var(--border2);background:var(--card2)}
+.palette .r .nm{font-size:12px;font-weight:800}
+.palette .r .ds{font-size:10px;font-weight:600;color:var(--muted)}
+.palette .r .tag{margin-inline-start:auto}
+.palette .hint2{font-size:10px;font-weight:600;color:var(--dim);margin:8px 2px 0}
+.archive-empty{display:none}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g1{grid-template-columns:1fr}
+.crumb{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:10px;font-weight:700;color:var(--dim)}
+.crumb a{color:var(--cyan)}
+
+@media(max-width:1080px){ .g3{grid-template-columns:repeat(2,1fr)} .focus{grid-template-columns:1fr} }
+@media(max-width:720px){ .g3,.g2,.g1,.focus{grid-template-columns:1fr}
+  footer{flex-direction:column;align-items:flex-start;gap:8px} .crumb{order:3;flex-wrap:wrap} }
 </style>
 </head>
 <body>
 <div class="wrap">
 
-<header class="top">
-  <div class="brand">
-    <h1><span class="dot" aria-hidden="true"></span><span data-ar="خالد بورتال — مركز القيادة" data-en="Khaled Portal — Command Hub">خالد بورتال — مركز القيادة</span></h1>
-    <p class="sub" data-ar="مركز العمليات والربط الذكي" data-en="Operations &amp; smart-integration hub">مركز العمليات والربط الذكي</p>
-    <span class="live"><i aria-hidden="true"></i><span data-ar="وكيل الذكاء الاصطناعي: متصل" data-en="AI agent: connected">وكيل الذكاء الاصطناعي: متصل</span> (<span id="sysCount">—</span> <span data-ar="نظام" data-en="systems">نظام</span>)</span>
-  </div>
-
-  <div class="status">
-    <div class="chip"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"></circle><path d="M12 7.6V12l3 1.9"></path></svg>
-      <b id="clkB">--:--</b><span class="lb" data-ar="بغداد" data-en="Baghdad">بغداد</span></div>
-    <div class="chip"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"></circle><path d="M12 7.6V12l3 1.9"></path></svg>
-      <b id="clkC">--:--</b><span class="lb" data-ar="القاهرة" data-en="Cairo">القاهرة</span></div>
-    <div class="chip rate"><span class="lb" data-ar="سعر الشركة" data-en="Company rate">سعر الشركة</span>
-      <b id="rateVal">—</b><span class="up" id="rateTag" hidden>▲</span></div>
-    <button class="chip alert" id="alertsBtn" type="button" aria-haspopup="dialog">
-      <svg viewBox="0 0 24 24"><path d="M12 3.2a6.3 6.3 0 0 0-6.3 6.3v4.1L4 17.2h16l-1.7-3.6V9.5A6.3 6.3 0 0 0 12 3.2z"></path><path d="M9.6 20a2.6 2.6 0 0 0 4.8 0"></path></svg>
-      <span data-ar="التنبيهات" data-en="Alerts">التنبيهات</span><span class="cnt" id="alertCount">—</span></button>
-    <div class="tgl" role="group" aria-label="Time format">
-      <button type="button" id="fmt12" aria-pressed="true">12</button>
-      <button type="button" id="fmt24" aria-pressed="false">24</button>
+  <header class="top">
+    <div class="brand">
+      <h1><span class="dot"></span><span data-ar="خالد بورتال — مركز القيادة" data-en="Khaled Portal — Command Center">خالد بورتال — مركز القيادة</span></h1>
+      <p class="sub" data-ar="مركز العمليات والربط الذكي" data-en="Operations &amp; sync command center">مركز العمليات والربط الذكي</p>
+      <span class="live"><i></i><span data-ar="وكيل الذكاء الاصطناعي: متصل" data-en="AI agent: connected">وكيل الذكاء الاصطناعي: متصل</span>
+        · <b id="sysCount">—</b> <span data-ar="نظام" data-en="systems">نظام</span></span>
     </div>
-    <button class="iconbtn" id="themeBtn" type="button" aria-label="Dark / light">
-      <svg id="themeIcon" viewBox="0 0 24 24"><path d="M20 14.4A8.4 8.4 0 0 1 9.6 4a8.4 8.4 0 1 0 10.4 10.4z"></path></svg>
-    </button>
-    <button class="iconbtn" id="langBtn" type="button" aria-label="AR / EN" style="font-size:11px;font-weight:800">EN</button>
-  </div>
-</header>
-
-<section class="strip" aria-label="أرقام اليوم">
-  <div class="mk" id="mkIq"><span class="l" data-ar="دولار العراق · سوق" data-en="Iraq USD · market">دولار العراق · سوق</span>
-    <span class="v"><span id="vIq">—</span><small>د.ع</small></span><span class="t" id="tIq"></span></div>
-  <div class="mk" id="mkEg"><span class="l" data-ar="دولار مصر" data-en="Egypt USD">دولار مصر</span>
-    <span class="v"><span id="vEg">—</span><small>ج.م</small></span><span class="t" id="tEg"></span></div>
-  <div class="mk" id="mkGold"><span class="l" data-ar="الذهب عيار 21 · جرام" data-en="Gold 21k · gram">الذهب عيار 21 · جرام</span>
-    <span class="v"><span id="vGold">—</span><small>ج.م</small></span><span class="t" id="tGold"></span></div>
-  <div class="mk" id="mkDate"><span class="l" data-ar="التاريخ" data-en="Date">التاريخ</span>
-    <span class="v" style="font-size:14px" id="vDate">—</span><span class="t" id="tHijri"></span></div>
-</section>
-
-<main>
-<section class="sec">
-  <div class="sechead"><h2 data-ar="العمليات والأنظمة" data-en="Operations &amp; Systems">العمليات والأنظمة</h2><span class="n">4</span><span class="ln"></span></div>
-  <div class="grid g4">
-
-    <a class="card" href="https://khaledeltony.github.io/stock-balances/" target="_blank" rel="noopener">
-      <div class="ch"><span class="ic gr"><svg viewBox="0 0 24 24"><path d="M3.5 8.2 12 4l8.5 4.2v7.6L12 20l-8.5-4.2z"></path><path d="M3.5 8.2 12 12.4l8.5-4.2M12 12.4V20"></path></svg></span>
-        <span class="tag ok" data-ar="نشط" data-en="Active">نشط</span></div>
-      <h3 data-ar="أرصدة المخازن" data-en="Inventory Balances">أرصدة المخازن</h3>
-      <p data-ar="البحث عن رصيد أي صنف — SAP B1" data-en="Search any item balance — SAP B1">البحث عن رصيد أي صنف — SAP B1</p>
-      <div class="foot"><svg class="spark" viewBox="0 0 88 26" preserveAspectRatio="none"><polyline points="0,20 14,16 28,18 42,11 56,13 70,7 88,9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" style="color:var(--green)"></polyline></svg>
-        <span class="go"><span data-ar="افتح" data-en="Open">افتح</span> ‹</span></div>
-    </a>
-
-    <a class="card" href="https://khaledeltony.github.io/morning-brief/sap-codes.html" target="_blank" rel="noopener">
-      <div class="ch"><span class="ic in"><svg viewBox="0 0 24 24"><path d="M8 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h2"></path><path d="M16 4h2a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-2"></path><path d="M9 9h6M9 13h6M9 17h3"></path></svg></span>
-        <span class="tag info" data-ar="نسخ سريع" data-en="Quick copy">نسخ سريع</span></div>
-      <h3 data-ar="أكواد ساب SAP Codes" data-en="SAP Codes">أكواد ساب SAP Codes</h3>
-      <p data-ar="كل الأكواد في مكان واحد — نسخ بزر واحد" data-en="All codes in one place — one-tap copy">كل الأكواد في مكان واحد — نسخ بزر واحد</p>
-      <div class="foot"><span data-ar="مكتبة الأكواد" data-en="Code library">مكتبة الأكواد</span><span class="go"><span data-ar="افتح" data-en="Open">افتح</span> ‹</span></div>
-    </a>
-
-    <div class="card merged" role="button" tabindex="0" data-open="move" aria-haspopup="dialog">
-      <div class="ch"><span class="ic cy"><svg viewBox="0 0 24 24"><path d="M4 20h16"></path><path d="M6.5 20v-6M11.5 20V8M16.5 20v-9"></path><path d="M4 6.5 9 4l4.5 2.5L20 3"></path></svg></span>
-        <span class="tag info" data-ar="مدمج" data-en="Merged">مدمج</span></div>
-      <h3 data-ar="حركة المخازن والتحليلات" data-en="Inventory Movement &amp; Analytics">حركة المخازن والتحليلات</h3>
-      <p data-ar="تحليل مباشر + داشبورد Excel في كارت واحد" data-en="Live analysis + Excel dashboard in one card">تحليل مباشر + داشبورد Excel في كارت واحد</p>
-      <div class="duo"><span data-ar="تحليل مباشر" data-en="Live analysis">تحليل مباشر</span><span data-ar="داشبورد Excel" data-en="Excel dashboard">داشبورد Excel</span></div>
-      <div class="foot"><svg class="spark" viewBox="0 0 88 26" preserveAspectRatio="none"><path d="M0 18 C14 18 18 6 30 8 C42 10 46 20 58 18 C70 16 74 7 88 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" style="color:var(--cyan)"></path></svg>
-        <span class="go"><span data-ar="٢ تطبيقات" data-en="2 apps">٢ تطبيقات</span> ‹</span></div>
-    </div>
-
-    <a class="card" href="https://khaledeltony.github.io/sales-dashboard/" target="_blank" rel="noopener">
-      <div class="ch"><span class="ic am"><svg viewBox="0 0 24 24"><path d="M2.8 6.5h10.4v9.2H2.8z"></path><path d="M13.2 9.6h3.9l3.1 3.2v2.9h-7z"></path><circle cx="7.2" cy="18.2" r="1.7"></circle><circle cx="17.4" cy="18.2" r="1.7"></circle></svg></span>
-        <span class="tag ok" data-ar="نشط" data-en="Active">نشط</span></div>
-      <h3 data-ar="تقرير الشحن" data-en="Shipment Report">تقرير الشحن</h3>
-      <p data-ar="عدد الشيبمنتات، الكميات، والقيمة بالدينار" data-en="Shipments, quantities and value in IQD">عدد الشيبمنتات، الكميات، والقيمة بالدينار</p>
-      <div class="foot"><span data-ar="داشبورد المبيعات" data-en="Sales dashboard">داشبورد المبيعات</span><span class="go"><span data-ar="افتح" data-en="Open">افتح</span> ‹</span></div>
-    </a>
-  </div>
-</section>
-
-<section class="sec">
-  <div class="sechead"><h2 data-ar="الموارد والأدوات الشخصية" data-en="Resources &amp; Personal Tools">الموارد والأدوات الشخصية</h2><span class="n">2</span><span class="ln"></span></div>
-  <div class="grid g2">
-
-    <div class="card merged" role="button" tabindex="0" data-open="salary" aria-haspopup="dialog">
-      <div class="ch"><span class="ic gr"><svg viewBox="0 0 24 24"><rect x="4" y="2.5" width="16" height="19" rx="3.5"></rect><path d="M8 7h8"></path><path d="M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01"></path></svg></span>
-        <span class="tag info" data-ar="مدمج" data-en="Merged">مدمج</span></div>
-      <h3 data-ar="حاسبة الراتب وسجلات الإضافي" data-en="Salary &amp; Overtime Hub">حاسبة الراتب وسجلات الإضافي</h3>
-      <p data-ar="حاسبة الراتب + تطبيق الإضافي + الإضافي من ملف إكسل" data-en="Salary calculator + overtime app + overtime from Excel">حاسبة الراتب + تطبيق الإضافي + الإضافي من ملف إكسل</p>
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
-        <div class="cur-tabs" role="group" aria-label="Currency">
-          <button type="button" data-cur="usd" aria-pressed="true" data-ar="دولار" data-en="USD">دولار</button>
-          <button type="button" data-cur="iqd" aria-pressed="false" data-ar="دينار" data-en="IQD">دينار</button>
-          <button type="button" data-cur="egp" aria-pressed="false" data-ar="جنيه" data-en="EGP">جنيه</button>
-        </div>
-        <span class="mini"><svg viewBox="0 0 24 24"><path d="M12 15.5V4"></path><path d="M7.5 8.5 12 4l4.5 4.5"></path><path d="M4 15v3.5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V15"></path></svg><span data-ar="استيراد ملف Excel" data-en="Import Excel">استيراد ملف Excel</span></span>
+    <div class="status">
+      <button class="searchbtn" id="openPalette" aria-label="بحث فوري">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.4"></circle><path d="M16 16l4 4"></path></svg>
+        <span data-ar="بحث فوري في كل الأدوات" data-en="Search every tool">بحث فوري في كل الأدوات</span><kbd>Ctrl K</kbd>
+      </button>
+      <span class="chip"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.4"></circle><path d="M12 7.6V12l3 1.8"></path></svg>
+        <span class="lb" data-ar="بغداد" data-en="Baghdad">بغداد</span><b id="clkB">—</b></span>
+      <span class="chip"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.4"></circle><path d="M12 7.6V12l3 1.8"></path></svg>
+        <span class="lb" data-ar="القاهرة" data-en="Cairo">القاهرة</span><b id="clkC">—</b></span>
+      <span class="chip rate"><span class="lb" data-ar="سعر الشركة" data-en="Company rate">سعر الشركة</span><b id="rateVal">—</b><span class="up">د.ع/$</span></span>
+      <button class="chip alert" id="openPanel" aria-label="التنبيهات">
+        <svg viewBox="0 0 24 24"><path d="M12 4.5a5.5 5.5 0 0 0-5.5 5.5v3.2L5 17h14l-1.5-3.8V10A5.5 5.5 0 0 0 12 4.5Z"></path><path d="M9.7 19.4a2.4 2.4 0 0 0 4.6 0"></path></svg>
+        <span data-ar="التنبيهات" data-en="Alerts">التنبيهات</span><span class="cnt" id="alertCount">0</span></button>
+      <div class="tgl" role="group" aria-label="Time format">
+        <button type="button" id="fmt12" aria-pressed="false">12</button>
+        <button type="button" id="fmt24" aria-pressed="true">24</button>
       </div>
-      <div class="sal"><b id="salVal">—</b><span id="salCur">$</span></div>
-      <div class="foot"><span data-ar="سعر الشركة" data-en="Company rate">سعر الشركة</span><span class="go"><b id="salRate">—</b> <span data-ar="د.ع/دولار" data-en="IQD/USD">د.ع/دولار</span></span></div>
+      <button class="iconbtn" id="themeBtn" aria-label="Dark / light">
+        <svg viewBox="0 0 24 24"><path d="M20 14.2A8.2 8.2 0 0 1 9.8 4a8.4 8.4 0 1 0 10.2 10.2Z"></path></svg>
+      </button>
+      <button class="iconbtn" id="langBtn" aria-label="AR / EN"><span id="langTxt" style="font-size:11px;font-weight:800">EN</span></button>
     </div>
+  </header>
 
-    <a class="card" href="https://khaledeltony.github.io/taqweem/" target="_blank" rel="noopener">
-      <div class="ch"><span class="ic cy"><svg viewBox="0 0 24 24"><rect x="3.4" y="5" width="17.2" height="15.2" rx="3"></rect><path d="M3.4 10h17.2M8 3.4v3.2M16 3.4v3.2"></path><path d="M12.9 12.6a2.7 2.7 0 1 0 2.5 3.8"></path></svg></span>
-        <span class="tag info" data-ar="بغداد" data-en="Baghdad">بغداد</span></div>
-      <h3 data-ar="التقويم ومواقيت الصلاة" data-en="Calendar &amp; Prayer Times">التقويم ومواقيت الصلاة</h3>
-      <p><span id="prayDate">—</span> · <span data-ar="القبلة" data-en="Qibla">القبلة</span> <b id="qibla">—</b></p>
-      <div class="pray" id="pray">
-        <div><span class="k">الفجر</span><span class="v" data-p="Fajr">—</span></div>
-        <div><span class="k">الظهر</span><span class="v" data-p="Dhuhr">—</span></div>
-        <div><span class="k">العصر</span><span class="v" data-p="Asr">—</span></div>
-        <div><span class="k">المغرب</span><span class="v" data-p="Maghrib">—</span></div>
-        <div><span class="k">العشاء</span><span class="v" data-p="Isha">—</span></div>
-      </div>
-      <div class="foot"><span id="praySrc" data-ar="مواقيت بغداد" data-en="Baghdad timings">مواقيت بغداد</span><span class="go"><span data-ar="افتح" data-en="Open">افتح</span> ‹</span></div>
-    </a>
-  </div>
-</section>
+  <section class="strip" aria-label="أرقام اليوم">
+    <div class="mk" id="mkIq"><span class="l" data-ar="دولار العراق · سوق" data-en="Iraq USD · market">دولار العراق · سوق</span>
+      <span class="v"><span id="mkIqVal">—</span><small>د.ع</small></span><span class="t" id="mkIqNote">—</span></div>
+    <div class="mk" id="mkEg"><span class="l" data-ar="دولار مصر" data-en="Egypt USD">دولار مصر</span>
+      <span class="v"><span id="mkEgVal">—</span><small>ج.م</small></span><span class="t" id="mkEgNote">—</span></div>
+    <div class="mk" id="mkGold"><span class="l" data-ar="الذهب عيار ٢١ · جرام" data-en="Gold 21k · gram">الذهب عيار ٢١ · جرام</span>
+      <span class="v"><span id="mkGoldVal">—</span><small>ج.م</small></span><span class="t" id="mkGoldNote">—</span></div>
+    <div class="mk"><span class="l" data-ar="التاريخ" data-en="Date">التاريخ</span>
+      <span class="v" style="font-size:13px" id="vDate">—</span><span class="t" id="tHijri">—</span></div>
+  </section>
 
-<section class="sec">
-  <div class="sechead"><h2 data-ar="المشاريع والتطوير" data-en="Projects &amp; Development">المشاريع والتطوير</h2><span class="n">2</span><span class="ln"></span></div>
-  <div class="grid g2">
+  <div class="focus" id="focusRow" hidden></div>
+  <div id="sections"></div>
+  <div id="archiveWrap"></div>
 
-    <a class="card" href="https://khaledeltony.github.io/morning-brief/map.html" target="_blank" rel="noopener">
-      <div class="ch"><span class="ic in"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.6"></circle><circle cx="4.6" cy="5.2" r="1.9"></circle><circle cx="19.4" cy="5.2" r="1.9"></circle><circle cx="4.6" cy="18.8" r="1.9"></circle><circle cx="19.4" cy="18.8" r="1.9"></circle><path d="M9.9 10.6 6.2 6.6M14.1 10.6l3.7-4M9.9 13.4l-3.7 4M14.1 13.4l3.7 4"></path></svg></span>
-        <span class="tag ok" data-ar="نشط" data-en="Active">نشط</span></div>
-      <h3 data-ar="خريطة المشاريع التفاعلية" data-en="Interactive Project Map">خريطة المشاريع التفاعلية</h3>
-      <p data-ar="ربط العلاقات بين المستودعات والأدوات" data-en="How the warehouses and tools connect">ربط العلاقات بين المستودعات والأدوات</p>
-      <div class="foot"><span id="projCount">—</span><span class="go"><span data-ar="افتح الخريطة" data-en="Open map">افتح الخريطة</span> ‹</span></div>
-    </a>
-
-    <a class="card" href="https://khaledeltony.github.io/morning-brief/github.html" target="_blank" rel="noopener">
-      <div class="ch"><span class="ic cy"><svg viewBox="0 0 24 24"><path d="M9.2 7.5 4.7 12l4.5 4.5M14.8 7.5 19.3 12l-4.5 4.5"></path><path d="M13 5.2 11 18.8"></path></svg></span>
-        <span class="tag ok" data-ar="نشط" data-en="Active">نشط</span></div>
-      <h3 data-ar="تقرير مستودعات GitHub" data-en="GitHub Repositories Report">تقرير مستودعات GitHub</h3>
-      <p data-ar="كل المستودعات والروابط وحالتها في صفحة واحدة" data-en="All repositories, links and status in one page">كل المستودعات والروابط وحالتها في صفحة واحدة</p>
-      <div class="foot"><span data-ar="مزامنة مباشرة" data-en="Live sync">مزامنة مباشرة</span><span class="go"><span data-ar="افتح" data-en="Open">افتح</span> ‹</span></div>
-    </a>
-  </div>
-</section>
-
-<section class="sec">
-  <div class="sechead draft"><h2 data-ar="قيد التنفيذ DRAFT" data-en="In progress DRAFT">قيد التنفيذ DRAFT</h2><span class="n">2</span><span class="ln"></span></div>
-  <div class="grid g2">
-
-    <div class="card dis" aria-disabled="true">
-      <div class="ch"><span class="ic am"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h10M4 17h7"></path><rect x="2.5" y="3.5" width="19" height="17" rx="3"></rect></svg></span>
-        <span class="tag warn" data-ar="DRAFT — تجريبي" data-en="DRAFT — beta">DRAFT — تجريبي</span></div>
-      <h3 data-ar="أرشيف الاستلامات" data-en="Receipts Archive">أرشيف الاستلامات</h3>
-      <p data-ar="سجل استلامات المخزن من واتساب" data-en="Warehouse receipts log from WhatsApp">سجل استلامات المخزن من واتساب</p>
-      <div class="soon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 7.5v5l3 2"></path></svg><span data-ar="قيد التنفيذ — مش متاح للفتح" data-en="In progress — not open yet">قيد التنفيذ — مش متاح للفتح</span></div>
-    </div>
-
-    <div class="card dis" aria-disabled="true">
-      <div class="ch"><span class="ic am"><svg viewBox="0 0 24 24"><path d="M12 3.5 21 20H3z"></path><path d="M12 9.5v4.5M12 17h.01"></path></svg></span>
-        <span class="tag warn" data-ar="تجربة داخلية" data-en="Internal pilot">تجربة داخلية</span></div>
-      <h3 data-ar="نموذج عدم المطابقة NCR" data-en="Non-Conformance Form (NCR)">نموذج عدم المطابقة NCR</h3>
-      <p data-ar="نموذج الجودة والمعاينة" data-en="Quality and inspection form">نموذج الجودة والمعاينة</p>
-      <div class="soon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 7.5v5l3 2"></path></svg><span data-ar="قيد التنفيذ — مش متاح للفتح" data-en="In progress — not open yet">قيد التنفيذ — مش متاح للفتح</span></div>
-    </div>
-  </div>
-</section>
-</main>
-
-<footer>
-  <span>Design by Khaled Eltony · <span data-ar="مدعوم بوكيل الذكاء الاصطناعي 2026" data-en="Powered by the AI agent 2026">مدعوم بوكيل الذكاء الاصطناعي 2026</span></span>
-  <span class="src"><span data-ar="البيانات: البورتال اللايف" data-en="Data: live portal">البيانات: البورتال اللايف</span><span id="verified">—</span></span>
-</footer>
+  <footer>
+    <span>Design by Khaled Eltony · <span data-ar="مدعوم بوكيل الذكاء الاصطناعي ٢٠٢٦" data-en="Powered by the AI agent 2026">مدعوم بوكيل الذكاء الاصطناعي ٢٠٢٦</span></span>
+    <span class="crumb">
+      <a href="agent-portal.html" data-ar="منيفست الوكلاء" data-en="Agent manifest">منيفست الوكلاء</a> ·
+      <a href="brief.html" data-ar="نبض الصباح" data-en="Morning brief">نبض الصباح</a> ·
+      <a href="portal-data.json" data-ar="portal-data.json" data-en="portal-data.json">portal-data.json</a>
+    </span>
+    <span class="meta" id="verified" data-ar="جارٍ التحقق…" data-en="Checking…">جارٍ التحقق…</span>
+  </footer>
 </div>
 
 <div class="scrim" id="scrim"></div>
 
-<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
-  <button class="x" id="sheetX" type="button" aria-label="إغلاق">✕</button>
-  <h3 id="sheetTitle">—</h3>
-  <p class="hint" data-ar="اختار التطبيق اللي تفتحه" data-en="Pick the app to open">اختار التطبيق اللي تفتحه</p>
-  <div id="sheetLinks"></div>
-</div>
-
-<aside class="panel" id="panel" role="dialog" aria-modal="true" aria-labelledby="panelTitle">
-  <h3 id="panelTitle"><span data-ar="التنبيهات" data-en="Alerts">التنبيهات</span> <span id="panelCount"></span></h3>
+<aside class="panel" id="panel" aria-label="التنبيهات">
+  <h3><span data-ar="التنبيهات" data-en="Alerts">التنبيهات</span> <span id="panelCount">(0)</span></h3>
   <div id="panelBody"></div>
 </aside>
+
+<div class="palette" id="palette" role="dialog" aria-label="بحث">
+  <input id="pq" type="search" placeholder="اكتب اسم أداة أو ID أو حالة…" autocomplete="off">
+  <div class="res" id="pres"></div>
+  <div class="hint2">Enter يفتح · Esc يقفل · Ctrl+K في أي وقت</div>
+</div>
+
 <script>
 (function(){
   "use strict";
   var BASE = "https://khaledeltony.github.io/morning-brief/";
+  var $ = function(id){ return document.getElementById(id); };
+  var state = { lang:"ar", theme:"dark", fmt24:true, manifest:null, rates:null, alerts:[], projects:[], live:false };
+
+  /* ---------- helpers ---------- */
+  function t(ar,en){ return state.lang === "en" ? en : ar; }
+  function num(v,d){ if(v===null||v===undefined||v==="") return null;
+    return Number(v).toLocaleString("en-US",{minimumFractionDigits:d||0,maximumFractionDigits:d||0}); }
+  function fmtDate(iso){ if(!iso) return null; var d=new Date(iso); if(isNaN(d)) return null;
+    var p=function(n){return n<10?"0"+n:""+n;};
+    var s=d.toLocaleDateString("en-GB",{timeZone:"Asia/Baghdad",day:"2-digit",month:"2-digit",year:"numeric"});
+    return s.replace(/\//g,"/"); }
+  function fmtDateTime(iso){ var d=fmtDate(iso); var tm=fmtHM(iso); return d? (d + (tm? " "+tm : "")) : null; }
+  function fmtHM(iso){ if(!iso) return null; var d=new Date(iso); if(isNaN(d)) return null;
+    return new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Baghdad",hour:"2-digit",minute:"2-digit",hour12:false}).format(d); }
+  function esc(s){ return String(s===undefined||s===null?"":s).replace(/[&<>"]/g,function(c){
+    return ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]; }); }
+  function NA(){ return t("غير متاح","Not available"); }
+
+  function getJSON(url,ms){
+    return new Promise(function(res,rej){
+      var done=false, ctl=null;
+      if(window.AbortController){ ctl=new AbortController(); }
+      var to=setTimeout(function(){ done=true; if(ctl) ctl.abort(); rej(new Error("timeout")); }, ms||6500);
+      fetch(url,{cache:"no-store",signal:ctl?ctl.signal:undefined})
+        .then(function(r){ if(!r.ok) throw new Error("HTTP "+r.status); return r.json(); })
+        .then(function(j){ if(done) return; done=true; clearTimeout(to); res(j); })
+        .catch(function(e){ if(done) return; done=true; clearTimeout(to); rej(e); });
+    });
+  }
+
+  /* ---------- icons ---------- */
+  var ICONS = {
+    box:'<path d="M12 3.6 20 7.4v9.2L12 20.4 4 16.6V7.4Z"></path><path d="M4 7.4l8 3.8 8-3.8M12 11.2v9.2"></path>',
+    code:'<path d="M9 8.4 5.4 12 9 15.6M15 8.4 18.6 12 15 15.6"></path>',
+    chart:'<path d="M4 19.4h16"></path><path d="M7 19.4V11M12 19.4V6.6M17 19.4v-5.4"></path>',
+    sheet:'<rect x="4" y="4.4" width="16" height="15.2" rx="2.6"></rect><path d="M4 9.6h16M9.4 9.6v10M14.8 9.6v10"></path>',
+    truck:'<path d="M3.4 7h9.2v9.4H3.4z"></path><path d="M12.6 10.4h3.6l3.4 3.2v2.8h-7z"></path><circle cx="7" cy="18" r="1.7"></circle><circle cx="16.6" cy="18" r="1.7"></circle>',
+    calc:'<rect x="5" y="3.6" width="14" height="16.8" rx="3"></rect><path d="M8.4 7.6h7.2M8.4 12h.02M12 12h.02M15.6 12h.02M8.4 16h.02M12 16h.02M15.6 16h.02"></path>',
+    clock:'<circle cx="12" cy="12" r="8.2"></circle><path d="M12 7.8V12l3 1.9"></path>',
+    upload:'<path d="M12 16.4V5.6"></path><path d="M7.8 9.8 12 5.6l4.2 4.2"></path><path d="M5 17.4v1.4a1.6 1.6 0 0 0 1.6 1.6h10.8a1.6 1.6 0 0 0 1.6-1.6v-1.4"></path>',
+    nodes:'<circle cx="6" cy="7" r="2.2"></circle><circle cx="18" cy="7" r="2.2"></circle><circle cx="12" cy="17" r="2.2"></circle><path d="M8.2 7h7.6M7.4 9 11 15M16.6 9 13 15"></path>',
+    github:'<path d="M9.2 20.2v-2.6c-3 .5-3.6-1.5-3.6-1.5-.5-1.2-1.2-1.5-1.2-1.5-1-.7 0-.7 0-.7 1.1.1 1.7 1.2 1.7 1.2 1 1.7 2.6 1.2 3.2.9.1-.7.4-1.2.7-1.5-2.4-.3-4.9-1.2-4.9-5.3 0-1.2.4-2.2 1.1-2.9-.1-.3-.5-1.4.1-2.9 0 0 .9-.3 3 1.1a10.4 10.4 0 0 1 5.5 0c2.1-1.4 3-1.1 3-1.1.6 1.5.2 2.6.1 2.9.7.7 1.1 1.7 1.1 2.9 0 4.1-2.5 5-4.9 5.3.4.4.8 1.1.8 2.2v3.2"></path>',
+    calendar:'<rect x="3.4" y="5" width="17.2" height="15.2" rx="3"></rect><path d="M3.4 10h17.2M8 3.4v3.2M16 3.4v3.2"></path>',
+    inbox:'<path d="M4 13.4 6.2 5h11.6L20 13.4V18a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z"></path><path d="M4 13.4h4l1.2 2.2h5.6L16 13.4h4"></path>',
+    alert:'<path d="M12 4.4 21 19.4H3Z"></path><path d="M12 10v4M12 16.8h.02"></path>'
+  };
+  function icon(name,tone){ return '<span class="ic '+(tone||"cy")+'"><svg viewBox="0 0 24 24">'+(ICONS[name]||ICONS.box)+'</svg></span>'; }
+
+  function statusTag(st){
+    var map={ active:['ok','نشط','Active'], draft:['warn','DRAFT — تجريبي','DRAFT — beta'],
+              waiting:['info','بانتظار','Waiting'], archived:['info','مؤرشف','Archived'] };
+    var m=map[st]||map.waiting;
+    return '<span class="tag '+m[0]+'">'+esc(t(m[1],m[2]))+'</span>';
+  }
+
+  /* ---------- manifest lookups ---------- */
+  function sysById(id){ var m=state.manifest; if(!m) return null;
+    for(var i=0;i<m.systems.length;i++){ if(m.systems[i].id===id) return m.systems[i]; } return null; }
+  function catById(id){ var m=state.manifest; if(!m) return {name_ar:id,name_en:id};
+    for(var i=0;i<m.categories.length;i++){ if(m.categories[i].id===id) return m.categories[i]; }
+    return {name_ar:id,name_en:id}; }
+  function lastUpd(s){
+    if(!s || !s.last_updated) return t("آخر تحديث: غير متاح","Last updated: n/a");
+    return t("آخر تحديث ","Updated ") + (fmtDate(s.last_updated)||"") + " " + (fmtHM(s.last_updated)||"");
+  }
+
+  /* ---------- cards ---------- */
+  function prayerBlock(){
+    return '<div class="pray" id="pray">'+
+      ["Fajr|الفجر|Fajr","Dhuhr|الظهر|Dhuhr","Asr|العصر|Asr","Maghrib|المغرب|Maghrib","Isha|العشاء|Isha"]
+      .map(function(x){ var p=x.split("|");
+        return '<div><span class="k">'+esc(t(p[1],p[2]))+'</span><span class="v" data-p="'+p[0]+'">'+esc(NA())+'</span></div>'; }).join("")+
+      '</div><p class="meta" id="prayNote">'+esc(t("مواقيت بغداد · تُحدَّث تلقائيًا","Baghdad timings · auto"))+'</p>';
+  }
+
+  function cardSingle(card){
+    var s = sysById(card.system); if(!s) return "";
+    var isDraft = s.status === "draft";
+    var tag = statusTag(s.status);
+    var head = '<div class="ch">'+icon(s.icon,s.tone)+tag+'</div>';
+    var body = '<h3>'+esc(t(s.name_ar,s.name_en))+'</h3><p>'+esc(t(s.desc_ar,s.desc_en))+'</p>';
+    if(s.id === "calendar-prayer") body += prayerBlock();
+    if(isDraft){
+      return '<div class="card dis" id="card-'+esc(card.id)+'">'+head+body+
+        '<div class="soon"><svg viewBox="0 0 24 24"><path d="M12 8v4M12 16h.02"></path><circle cx="12" cy="12" r="8.4"></circle></svg>'+
+        esc(t("قيد التنفيذ — مش متاح للفتح","In progress — not openable yet"))+'</div>'+
+        '<div class="foot"><span>'+esc(lastUpd(s))+'</span><span class="meta">'+esc(t("لسه مش متبني","Not built yet"))+'</span></div></div>';
+    }
+    return '<a class="card" id="card-'+esc(card.id)+'" href="'+esc(s.entry_url)+'" target="_blank" rel="noopener">'+head+body+
+      '<div class="foot"><span>'+esc(lastUpd(s))+'</span><span class="go">'+esc(t(s.action_label_ar,s.action_label_en))+' ‹</span></div></a>';
+  }
+
+  function cardTabs(card){
+    var list = card.systems.map(sysById).filter(Boolean);
+    if(!list.length) return "";
+    var first = list[0];
+    var tabs = '<div class="tabs" role="tablist" data-card="'+esc(card.id)+'">'+
+      list.map(function(s,i){ return '<button type="button" role="tab" aria-pressed="'+(i===0?"true":"false")+
+        '" data-i="'+i+'" data-url="'+esc(s.entry_url)+'" data-name="'+esc(t(s.name_ar,s.name_en))+
+        '" data-desc="'+esc(t(s.desc_ar,s.desc_en))+'" data-upd="'+esc(lastUpd(s))+'" data-act="'+esc(t(s.action_label_ar,s.action_label_en))+'">'+
+        esc(t(s.name_ar,s.name_en))+'</button>'; }).join("")+'</div>';
+    return '<div class="card" id="card-'+esc(card.id)+'">'+
+      '<div class="ch">'+icon(first.icon,first.tone)+statusTag("active")+'</div>'+
+      '<h3>'+esc(t(card.title_ar||first.name_ar, card.title_en||first.name_en))+'</h3>'+
+      tabs+
+      '<p id="desc-'+esc(card.id)+'">'+esc(t(first.desc_ar,first.desc_en))+'</p>'+
+      '<div class="foot"><span id="upd-'+esc(card.id)+'">'+esc(lastUpd(first))+'</span>'+
+      '<a class="go" id="act-'+esc(card.id)+'" href="'+esc(first.entry_url)+'" target="_blank" rel="noopener">'+
+      esc(t(first.action_label_ar,first.action_label_en))+' ‹</a></div></div>';
+  }
+
+  function renderSections(){
+    var m = state.manifest; if(!m) return;
+    var html = "";
+    m.categories.forEach(function(cat){
+      var cards = m.cards.filter(function(c){ return c.category === cat.id; });
+      if(!cards.length) return;
+      var gridCls = cards.length >= 4 ? "g4" : (cards.length === 3 ? "g3" : ("g2"));
+      html += '<section class="sec"><div class="sechead"><h2>'+esc(t(cat.name_ar,cat.name_en))+'</h2>'+
+        '<span class="n">'+cards.length+'</span><span class="ln"></span></div>'+
+        '<div class="grid '+gridCls+'">'+cards.map(function(c){
+          return c.kind === "tabs" ? cardTabs(c) : cardSingle(c); }).join("")+'</div></section>';
+    });
+    var drafts = m.cards.filter(function(c){ return c.category === "lab"; });
+    if(drafts.length){
+      html += '<section class="sec"><div class="sechead draft"><h2>'+esc(t("قيد التنفيذ DRAFT","In progress DRAFT"))+'</h2>'+
+        '<span class="n">'+drafts.length+'</span><span class="ln"></span></div>'+
+        '<div class="grid g2">'+drafts.map(cardSingle).join("")+'</div></section>';
+    }
+    $("sections").innerHTML = html;
+    bindTabs();
+  }
+
+  function bindTabs(){
+    Array.prototype.forEach.call(document.querySelectorAll(".tabs"),function(box){
+      var cardId = box.getAttribute("data-card");
+      Array.prototype.forEach.call(box.querySelectorAll("button"),function(btn){
+        btn.addEventListener("click",function(){
+          Array.prototype.forEach.call(box.querySelectorAll("button"),function(b){
+            b.setAttribute("aria-pressed", b===btn ? "true" : "false"); });
+          $("desc-"+cardId).textContent = btn.getAttribute("data-desc");
+          $("upd-"+cardId).textContent  = btn.getAttribute("data-upd");
+          var a = $("act-"+cardId); a.setAttribute("href", btn.getAttribute("data-url"));
+          a.textContent = btn.getAttribute("data-act") + " ‹";
+        });
+      });
+    });
+  }
+
+  /* ---------- focus row ---------- */
+  function renderFocus(){
+    var row = $("focusRow"), parts = [];
+    if(state.alerts.length){
+      parts.push('<div class="fc"><h4><svg viewBox="0 0 24 24" style="width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2"><path d="M12 8v4M12 16h.02"></path><circle cx="12" cy="12" r="8.4"></circle></svg>'+
+        esc(t("قرارات وتنبيهات مفتوحة","Open decisions & alerts"))+' · '+state.alerts.length+'</h4><ul>'+
+        state.alerts.slice(0,3).map(function(a){
+          return '<li><b>'+esc(a.name||a.title||"")+'</b><span>'+esc(a.wait||a.note||"")+'</span></li>'; }).join("")+
+        '</ul></div>');
+    }
+    var drafts = state.manifest ? state.manifest.systems.filter(function(s){ return s.status==="draft"; }) : [];
+    if(drafts.length){
+      parts.push('<div class="fc"><h4><svg viewBox="0 0 24 24" style="width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2"><path d="M12 4.4 21 19.4H3Z"></path></svg>'+
+        esc(t("مسودات لسه مش متبنية","Drafts not built yet"))+' · '+drafts.length+'</h4><ul>'+
+        drafts.map(function(s){ return '<li><b>'+esc(t(s.name_ar,s.name_en))+'</b><span>'+esc(t("غير متاح للفتح","Not openable"))+'</span></li>'; }).join("")+
+        '</ul></div>');
+    }
+    if(parts.length){ row.hidden=false; row.innerHTML=parts.join(""); } else { row.hidden=true; row.innerHTML=""; }
+  }
+
+  function renderArchive(){
+    var m = state.manifest, wrap = $("archiveWrap");
+    var arch = (m && m.archive) ? m.archive.filter(function(a){ return a && a.status==="archived"; }) : [];
+    if(!arch.length){ wrap.innerHTML=""; return; }
+    wrap.innerHTML = '<section class="sec"><div class="sechead"><h2>'+esc(t("مشاريع خلصت","Archive"))+'</h2>'+
+      '<span class="n">'+arch.length+'</span><span class="ln"></span></div>'+
+      '<div class="grid g4">'+arch.map(function(a){ return cardSingle({id:a.id,system:a.id}); }).join("")+'</div></section>';
+  }
+
+  /* ---------- live numbers ---------- */
   var FALLBACK = {
-    data:{ rates:{egUsd:53.82,eg:53.82,iqUsd:1686.5,iqOfficial:1513.21,cbiUsd:1510,gold:5366,goldOz:3544.1,
-            egUpd:"2026-12-30T03:02:32+03:00",goldUpd:"2026-12-30T14:22:19+03:00",iqUpd:"2026-12-30T14:22:20+03:00"},
-           sal:{usd:1250,base:1650}, checkedAt:"2026-12-30T14:25:43+03:00", date:"2026-12-30" },
-    alerts:[{name:"قناة المحتوى",wait:"واقف على: اختيار اسم القناة وأول فيديو"},
-            {name:"تقرير المدير",wait:"واقف على: مراجعة شكل ومحتوى التقرير"},
-            {name:"ريل ياني اليومي",wait:"ريل موسيقى كل يوم ١٠ بالليl",status:"paused"}],
+    data:{ rates:{ egUsd:53.82, iqUsd:1686.5, iqOfficial:1513.21, cbiUsd:1510, gold:5366,
+                   egUpd:"2026-12-30T03:02:32+03:00", goldUpd:"2026-12-30T14:22:19+03:00", iqUpd:"2026-12-30T14:22:20+03:00" },
+           sal:{ usd:1250, base:1650 }, checkedAt:"2026-12-30T14:25:43+03:00" },
+    alerts:[ {name:"قناة المحتوى",wait:"واقف على: اختيار اسم القناة وأول فيديو"},
+             {name:"تقرير المدير",wait:"واقف على: مراجعة شكل ومحتوى التقرير"},
+             {name:"ريل ياني اليومي",wait:"ريل موسيقى كل يوم ١٠ بالليل",status:"paused"} ],
     projects:new Array(8)
   };
-  var state = {lang:"ar", fmt24:false, cur:"usd", data:null, alerts:[], projects:[], live:false};
 
-  var $ = function(id){ return document.getElementById(id); };
-  function num(n,dec){ if(n==null||isNaN(n)) return null;
-    return Number(n).toLocaleString("en-US",{minimumFractionDigits:dec||0,maximumFractionDigits:dec||0}); }
-  function fmtTime(iso){ if(!iso) return "";
-    try{ var d=new Date(iso); return new Intl.DateTimeFormat("en-GB",{hour:"2-digit",minute:"2-digit",timeZone:"Asia/Baghdad"}).format(d); }catch(e){ return ""; } }
-  function fmtDate(iso){ if(!iso) return "";
-    try{ return new Intl.DateTimeFormat("en-GB",{day:"2-digit",month:"2-digit",year:"numeric",timeZone:"Asia/Baghdad"}).format(new Date(iso)); }catch(e){ return ""; } }
-
-  /* ---------- fetch ---------- */
-  function getJSON(u){
-    return fetch(u + (u.indexOf("?")>-1?"&":"?") + "t=" + Date.now(), {cache:"no-store"})
-      .then(function(r){ if(!r.ok) throw new Error("http "+r.status); return r.json(); });
-  }
-  function load(){
-    var t = setTimeout(function(){ if(!state.data) apply(FALLBACK,false); }, 6500);
-    Promise.all([
-      getJSON(BASE+"data.json").catch(function(){ return null; }),
-      getJSON(BASE+"sidebar.json").catch(function(){ return null; }),
-      getJSON(BASE+"projects.json").catch(function(){ return null; })
-    ]).then(function(res){
-      clearTimeout(t);
-      var d = res[0] || FALLBACK.data;
-      var al = (res[1] && res[1].alerts) ? res[1].alerts : FALLBACK.alerts;
-      var pr = res[2] || FALLBACK.projects;
-      apply({data:d, alerts:al, projects:pr}, !!(res[0]));
-    }).catch(function(){ clearTimeout(t); apply(FALLBACK,false); });
-  }
-  function apply(src, live){
-    state.data = src.data; state.live = live;
-    state.alerts = (src.alerts||[]).filter(function(a){ return a && a.status !== "cancelled"; });
-    state.projects = src.projects || [];
-    renderRates(); renderMeta(); renderSalary();
-  }
-
-  /* ---------- rates ---------- */
   function renderRates(){
-    var r = (state.data && state.data.rates) || {};
+    var d = state.data || {};
+    var r = d.rates || {};
+    var verified = fmtDate(d.checkedAt) || NA();
     var okIq = r.iqUsd!=null, okEg = r.egUsd!=null, okG = r.gold!=null;
-    $("vIq").textContent = okIq ? num(r.iqUsd,1) : "غير متاح";
-    $("tIq").textContent = okIq
-      ? "رسمي " + num(r.cbiUsd||r.iqOfficial,0) + " · " + fmtTime(r.iqUpd)
-      : "آخر تحقق " + fmtDate(state.data && state.data.checkedAt);
-    $("vEg").textContent = okEg ? num(r.egUsd,2) : "غير متاح";
-    $("tEg").textContent = okEg ? fmtTime(r.egUpd) : "آخر تحقق " + fmtDate(state.data && state.data.checkedAt);
-    $("vGold").textContent = okG ? num(r.gold,0) : "غير متاح";
-    $("tGold").textContent = okG ? fmtTime(r.goldUpd) : "آخر تحقق " + fmtDate(state.data && state.data.checkedAt);
-    ["mkIq","mkEg","mkGold"].forEach(function(id,ix){
-      $(id).classList.toggle("na", [okIq,okEg,okG][ix] === false);
-    });
-    var sal = (state.data && state.data.sal) || {};
-    $("rateVal").textContent = sal.base ? num(sal.base,0) : "غير متاح";
-    $("salRate").textContent = sal.base ? num(sal.base,0) : "غير متاح";
-    $("verified").textContent = (state.live ? "آخر تحقق " : "بيانات محفوظة · آخر تحقق ") +
-      (fmtDate(state.data && state.data.checkedAt) || "—") + " " + (fmtTime(state.data && state.data.checkedAt) || "");
+    $("mkIqVal").textContent = okIq ? num(r.iqUsd,1) : NA();
+    $("mkIqNote").textContent = okIq
+      ? t("رسمي ","Official ") + num(r.cbiUsd||r.iqOfficial,0) + " · " + (fmtHM(r.iqUpd)||"")
+      : t("آخر تحقق ","Last verified ") + verified;
+    $("mkEgVal").textContent = okEg ? num(r.egUsd,2) : NA();
+    $("mkEgNote").textContent = okEg ? (fmtHM(r.egUpd)||"") : t("آخر تحقق ","Last verified ")+verified;
+    $("mkGoldVal").textContent = okG ? num(r.gold,0) : NA();
+    $("mkGoldNote").textContent = okG ? (fmtHM(r.goldUpd)||"") : t("آخر تحقق ","Last verified ")+verified;
+    ["mkIq","mkEg","mkGold"].forEach(function(id,ix){ $(id).classList.toggle("na",[okIq,okEg,okG][ix]===false); });
+    var sal = d.sal || {};
+    $("rateVal").textContent = sal.base ? num(sal.base,0) : NA();
+    $("verified").textContent = (state.live ? t("آخر تحقق ","Last verified ") : t("بيانات محفوظة · آخر تحقق ","Cached data · last verified "))
+      + (fmtDateTime(d.checkedAt) || NA());
+    var s = $("sysCount"); if(s && state.manifest) s.textContent = state.manifest.systems.length;
   }
 
-  /* ---------- dates / meta ---------- */
   function renderMeta(){
-    var now = new Date();
-    var ar = state.lang === "ar";
-    var g = new Intl.DateTimeFormat(ar?"ar-EG-u-nu-latn":"en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric",timeZone:"Asia/Baghdad"}).format(now);
+    var now = new Date(), ar = state.lang === "ar";
+    var g = new Intl.DateTimeFormat(ar?"ar-EG-u-nu-latn":"en-GB",
+      {weekday:"long",day:"numeric",month:"long",year:"numeric",timeZone:"Asia/Baghdad"}).format(now);
     var h = "";
-    try{ h = new Intl.DateTimeFormat(ar?"ar-SA-u-ca-islamic-umalqura-nu-latn":"en-US-u-ca-islamic-umalqura",
-         {day:"numeric",month:"long",year:"numeric",timeZone:"Asia/Baghdad"}).format(now) + (ar?" هـ":" AH"); }catch(e){}
-    $("vDate").textContent = g;
-    $("tHijri").textContent = h;
-    $("prayDate").textContent = h;
-    $("sysCount").textContent = (state.projects.length + 4);
-    $("projCount").textContent = state.projects.length + " مشروع متابَع";
-    $("alertCount").textContent = state.alerts.length;
-    $("panelCount").textContent = "(" + state.alerts.length + ")";
-    var body = $("panelBody"); body.innerHTML = "";
-    state.alerts.forEach(function(a){
-      var d = document.createElement("div"); d.className = "it";
-      var b = document.createElement("b"); b.textContent = a.name || "—";
-      var s = document.createElement("span"); s.textContent = a.wait || a.note || "—";
-      d.appendChild(b); d.appendChild(s); body.appendChild(d);
-    });
+    try{
+      h = new Intl.DateTimeFormat(ar?"ar-SA-u-ca-islamic-umalqura-nu-latn":"en-US-u-ca-islamic-umalqura",
+        {day:"numeric",month:"long",year:"numeric",timeZone:"Asia/Baghdad"}).format(now);
+      h = h.replace(/\s*هـ\s*$/,"") + (ar?" هـ":" AH");
+    }catch(e){ h = NA(); }
+    $("vDate").textContent = g; $("tHijri").textContent = h;
   }
 
-  /* ---------- salary ---------- */
-  function renderSalary(){
-    var sal = (state.data && state.data.sal) || {};
-    var r = (state.data && state.data.rates) || {};
-    var usd = sal.usd, base = sal.base, eg = r.egUsd;
-    var val = "غير متاح", unit = "";
-    if(state.cur === "usd" && usd!=null){ val = num(usd,0); unit = "$"; }
-    if(state.cur === "iqd" && usd!=null && base){ val = num(usd*base,0); unit = "د.ع"; }
-    if(state.cur === "egp" && usd!=null && eg){ val = num(usd*eg,0); unit = "ج.م"; }
-    $("salVal").textContent = val; $("salCur").textContent = unit;
-  }
-
-  /* ---------- clocks ---------- */
   function tick(){
-    ["Asia/Baghdad","Africa/Cairo"].forEach(function(tz,i){
-      var p = new Intl.DateTimeFormat("en-GB",{timeZone:tz,hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(new Date());
-      var h = +p.find(function(x){return x.type==="hour";}).value, m = p.find(function(x){return x.type==="minute";}).value;
+    [["clkB","Asia/Baghdad"],["clkC","Africa/Cairo"]].forEach(function(p){
+      var d = new Date();
+      var parts = new Intl.DateTimeFormat("en-GB",{timeZone:p[1],hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(d);
+      var hh = +parts.find(function(x){return x.type==="hour";}).value;
+      var mm = parts.find(function(x){return x.type==="minute";}).value;
       var out;
-      if(state.fmt24){ out = (h<10?"0":"")+h + ":" + m; }
-      else { var ap = h<12?"ص":"م"; var h12 = h%12; if(h12===0) h12=12; out = h12 + ":" + m + " " + (state.lang==="en"?(h<12?"AM":"PM"):ap); }
-      $(i===0?"clkB":"clkC").textContent = out;
+      if(state.fmt24){ out = (hh<10?"0":"")+hh + ":" + mm; }
+      else { var ap = hh<12 ? t("ص","AM") : t("م","PM"); var h12 = hh%12; if(h12===0) h12=12; out = h12 + ":" + mm + " " + ap; }
+      $(p[0]).textContent = out;
     });
   }
 
-  /* ---------- prayer + qibla ---------- */
+  /* ---------- alerts ---------- */
+  function renderAlerts(){
+    var list = state.alerts || [];
+    $("alertCount").textContent = list.length;
+    $("panelCount").textContent = "(" + list.length + ")";
+    $("panelBody").innerHTML = list.length ? list.map(function(a){
+      return '<div class="it"><b>'+esc(a.name||a.title||"")+'</b><span>'+esc(a.wait||a.note||"")+'</span></div>'; }).join("")
+      : '<div class="it"><b>'+esc(t("مفيش تنبيهات","No alerts"))+'</b><span>'+esc(t("كل حاجة ماشية","All clear"))+'</span></div>';
+    renderFocus();
+  }
+
+  /* ---------- prayer ---------- */
   function qibla(){
     var la1=33.3152, lo1=44.3661, la2=21.4225, lo2=39.8262;
     var p1=la1*Math.PI/180, p2=la2*Math.PI/180, dl=(lo2-lo1)*Math.PI/180;
     var y=Math.sin(dl), x=Math.cos(p1)*Math.tan(p2)-Math.sin(p1)*Math.cos(dl);
-    var br=Math.atan2(y,x)*180/Math.PI; return Math.round((br+360)%360);
+    return Math.round(((Math.atan2(y,x)*180/Math.PI)+360)%360);
   }
   function loadPrayer(){
     var d = new Date();
-    var ds = String(d.getDate()).padStart(2,"0")+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+d.getFullYear();
-    getJSON("https://api.aladhan.com/v1/timingsByCity/"+ds+"?city=Baghdad&country=Iraq&method=3")
+    var ds = ("0"+d.getDate()).slice(-2)+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+d.getFullYear();
+    getJSON("https://api.aladhan.com/v1/timingsByCity/"+ds+"?city=Baghdad&country=Iraq&method=3", 7000)
       .then(function(j){
-        var t = j && j.data && j.data.timings; if(!t) throw new Error("no timings");
+        var tt = j && j.data && j.data.timings; if(!tt) throw new Error("no timings");
         ["Fajr","Dhuhr","Asr","Maghrib","Isha"].forEach(function(k){
-          var el = document.querySelector('[data-p="'+k+'"]'); if(el) el.textContent = t[k].slice(0,5);
+          var el = document.querySelector('[data-p="'+k+'"]'); if(el && tt[k]) el.textContent = tt[k].slice(0,5);
         });
-        $("qibla").textContent = qibla() + "°";
+        var note = $("prayNote");
+        if(note) note.textContent = t("مواقيت بغداد · القبلة ","Baghdad timings · qibla ") + qibla() + "°";
       }).catch(function(){
-        document.querySelectorAll("[data-p]").forEach(function(el){ el.textContent = "—"; });
-        $("praySrc").textContent = "مواقيت الصلاة غير متاحة الآن";
-        $("qibla").textContent = qibla() + "°";
+        document.querySelectorAll("[data-p]").forEach(function(el){ el.textContent = NA(); });
+        var note = $("prayNote");
+        if(note) note.textContent = t("مواقيت الصلاة غير متاحة · آخر تحقق ","Prayer times unavailable · last verified ")
+          + (fmtDate(state.data && state.data.checkedAt) || NA());
       });
   }
 
-  /* ---------- chooser ---------- */
-  var LINKS = {
-    move:[["تحليل حركة المخازن","المخازن والمبيعات","https://khaledeltony.github.io/morning-brief/warehouse-dash.html"],
-          ["داشبورد حركة المخازن","من ملف الإكسل — مؤشرات وتنبيهات","https://khaledeltony.github.io/morning-brief/warehouse.html"]],
-    salary:[["حاسبة الراتب","دولار · دينار · جنيه","https://khaledeltony.github.io/morning-brief/"],
-            ["تطبيق الإضافي","ساعات الإضافي والمستحق","https://khaledeltony.github.io/overtime-lookup/"],
-            ["الإضافي من ملف إكسل","لوحة وسجلات وتقرير HR","https://khaledeltony.github.io/morning-brief/overtime.html"]]
-  };
-  function openSheet(key){
-    var list = LINKS[key] || []; var box = $("sheetLinks"); box.innerHTML = "";
-    $("sheetTitle").textContent = key==="move" ? "حركة المخازن والتحليلات" : "حاسبة الراتب وسجلات الإضافي";
-    list.forEach(function(it){
-      var a = document.createElement("a"); a.href = it[2]; a.target = "_blank"; a.rel = "noopener";
-      var ic = document.createElement("span"); ic.className="ic cy"; ic.style.width="32px"; ic.style.height="32px";
-      ic.innerHTML = '<svg viewBox="0 0 24 24"><path d="M9 5.5h10v10"></path><path d="M19 5.5 9.5 15"></path><path d="M5.5 8.5v10h10"></path></svg>';
-      var tx = document.createElement("span");
-      tx.innerHTML = '<span class="nm"></span><span class="ds"></span>';
-      tx.querySelector(".nm").textContent = it[0]; tx.querySelector(".ds").textContent = it[1];
-      a.appendChild(ic); a.appendChild(tx); box.appendChild(a);
+  /* ---------- palette ---------- */
+  var pIdx = 0, pItems = [];
+  function buildPalette(q){
+    var m = state.manifest; if(!m) return;
+    q = (q||"").trim().toLowerCase();
+    pItems = m.systems.filter(function(s){
+      if(!q) return true;
+      var hay = (s.id+" "+s.name_ar+" "+s.name_en+" "+s.category+" "+s.status+" "+(s.desc_ar||"")+" "+(s.desc_en||"")).toLowerCase();
+      return hay.indexOf(q) !== -1;
     });
-    $("scrim").classList.add("on"); $("sheet").classList.add("on");
-  }
-  function closeAll(){ $("scrim").classList.remove("on"); $("sheet").classList.remove("on"); $("panel").classList.remove("on"); }
-
-  /* ---------- i18n / theme ---------- */
-  function applyLang(l){
-    state.lang = l;
-    document.documentElement.lang = l;
-    document.documentElement.dir = (l==="ar") ? "rtl" : "ltr";
-    document.querySelectorAll("[data-ar]").forEach(function(el){
-      var v = el.getAttribute("data-"+l); if(v!=null) el.textContent = v;
+    pIdx = 0;
+    $("pres").innerHTML = pItems.length ? pItems.map(function(s,i){
+      var dis = s.status === "draft" || !s.entry_url;
+      return '<div class="r'+(i===0?" sel":"")+'" data-i="'+i+'" role="option">'+
+        icon(s.icon,s.tone).replace('class="ic ','class="ic sm ')+
+        '<div><div class="nm">'+esc(t(s.name_ar,s.name_en))+'</div><div class="ds">'+esc(s.id)+' · '+esc(t(catById(s.category).name_ar,catById(s.category).name_en))+'</div></div>'+
+        (dis ? '<span class="tag warn">'+esc(t("غير متاح","n/a"))+'</span>' : statusTag(s.status))+'</div>';
+    }).join("") : '<div class="hint2">'+esc(t("مفيش نتايج","No matches"))+'</div>';
+    Array.prototype.forEach.call($("pres").querySelectorAll(".r"),function(row){
+      row.addEventListener("click",function(){ openPaletteItem(+row.getAttribute("data-i")); });
     });
-    $("langBtn").textContent = (l==="ar") ? "EN" : "ع";
-    renderMeta(); tick();
   }
-  function applyTheme(t){ document.documentElement.setAttribute("data-theme",t);
-    $("themeIcon").innerHTML = (t==="dark")
-      ? '<path d="M20 14.4A8.4 8.4 0 0 1 9.6 4a8.4 8.4 0 1 0 10.4 10.4z"></path>'
-      : '<circle cx="12" cy="12" r="4.2"></circle><path d="M12 2.6v2.2M12 19.2v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.6 12h2.2M19.2 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"></path>';
+  function openPaletteItem(i){
+    var s = pItems[i]; if(!s) return;
+    if(s.entry_url && s.status !== "draft") window.open(s.entry_url,"_blank","noopener");
+    closePalette();
+  }
+  function openPalette(){ buildPalette($("pq").value); $("palette").classList.add("on"); $("scrim").classList.add("on"); $("pq").focus(); }
+  function closePalette(){ $("palette").classList.remove("on"); if(!$("panel").classList.contains("on")) $("scrim").classList.remove("on"); }
+  function moveSel(delta){
+    if(!pItems.length) return;
+    pIdx = (pIdx + delta + pItems.length) % pItems.length;
+    Array.prototype.forEach.call($("pres").querySelectorAll(".r"),function(r,i){ r.classList.toggle("sel", i===pIdx); });
+    var el = $("pres").querySelectorAll(".r")[pIdx]; if(el && el.scrollIntoView) el.scrollIntoView({block:"nearest"});
   }
 
-  /* ---------- wire ---------- */
-  $("alertsBtn").addEventListener("click", function(){ $("scrim").classList.add("on"); $("panel").classList.add("on"); });
-  $("scrim").addEventListener("click", closeAll);
-  $("sheetX").addEventListener("click", closeAll);
-  document.addEventListener("keydown", function(e){ if(e.key==="Escape") closeAll(); });
-  document.querySelectorAll("[data-open]").forEach(function(b){
-    b.addEventListener("click", function(){ openSheet(b.getAttribute("data-open")); });
-    b.addEventListener("keydown", function(e){
-      if(e.key==="Enter" || e.key===" "){ e.preventDefault(); openSheet(b.getAttribute("data-open")); }
+  /* ---------- language / theme / fmt ---------- */
+  function applyLang(){
+    document.documentElement.lang = state.lang;
+    document.documentElement.dir = state.lang === "ar" ? "rtl" : "ltr";
+    Array.prototype.forEach.call(document.querySelectorAll("[data-ar]"),function(el){
+      el.textContent = el.getAttribute("data-" + (state.lang==="ar"?"ar":"en"));
     });
-  });
-  $("themeBtn").addEventListener("click", function(){
-    applyTheme(document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark");
-  });
-  $("langBtn").addEventListener("click", function(){ applyLang(state.lang==="ar"?"en":"ar"); });
-  $("fmt12").addEventListener("click", function(){ state.fmt24=false; $("fmt12").setAttribute("aria-pressed","true"); $("fmt24").setAttribute("aria-pressed","false"); tick(); });
-  $("fmt24").addEventListener("click", function(){ state.fmt24=true; $("fmt24").setAttribute("aria-pressed","true"); $("fmt12").setAttribute("aria-pressed","false"); tick(); });
-  document.querySelectorAll("[data-cur]").forEach(function(b){
-    b.addEventListener("click", function(e){ e.stopPropagation();
-      state.cur = b.getAttribute("data-cur");
-      document.querySelectorAll("[data-cur]").forEach(function(x){ x.setAttribute("aria-pressed", x===b?"true":"false"); });
-      renderSalary();
-    });
-  });
+    $("langTxt").textContent = state.lang === "ar" ? "EN" : "AR";
+    $("pq").placeholder = t("اكتب اسم أداة أو ID أو حالة…","Search a tool, ID or status…");
+    if(state.manifest){ renderSections(); renderAlerts(); renderArchive(); renderFocus(); }
+    renderMeta(); renderRates(); tick();
+  }
+  function applyTheme(){
+    document.documentElement.setAttribute("data-theme", state.theme);
+    try{ localStorage.setItem("kp-theme", state.theme); }catch(e){}
+  }
+  function applyFmt(){
+    $("fmt12").setAttribute("aria-pressed", state.fmt24 ? "false" : "true");
+    $("fmt24").setAttribute("aria-pressed", state.fmt24 ? "true" : "false");
+    try{ localStorage.setItem("kp-fmt", state.fmt24 ? "24" : "12"); }catch(e){}
+    tick();
+  }
 
-  var q = new URLSearchParams(location.search);
-  applyTheme(q.get("theme")==="light" ? "light" : "dark");
-  applyLang(q.get("lang")==="en" ? "en" : "ar");
-  if(q.get("fmt")==="24"){ state.fmt24 = true; $("fmt24").setAttribute("aria-pressed","true"); $("fmt12").setAttribute("aria-pressed","false"); }
-  renderRates(); renderMeta();
-  tick(); setInterval(tick, 1000);
-  load(); loadPrayer();
+  /* ---------- boot ---------- */
+  function readPrefs(){
+    try{
+      var th = localStorage.getItem("kp-theme"); if(th) state.theme = th;
+      var lg = localStorage.getItem("kp-lang"); if(lg) state.lang = lg;
+      var fm = localStorage.getItem("kp-fmt"); if(fm) state.fmt24 = (fm === "24");
+    }catch(e){}
+    var q = new URLSearchParams(location.search);
+    if(q.get("theme")) state.theme = q.get("theme") === "light" ? "light" : "dark";
+    if(q.get("lang")) state.lang = q.get("lang") === "en" ? "en" : "ar";
+    if(q.get("fmt")) state.fmt24 = q.get("fmt") !== "12";
+  }
+
+  function renderAll(){
+    renderSections(); renderAlerts(); renderArchive(); renderFocus();
+    renderMeta(); renderRates();
+  }
+
+  function boot(){
+    readPrefs(); applyTheme(); applyFmt();
+    tick(); setInterval(tick, 1000);
+
+    $("fmt12").addEventListener("click", function(){ state.fmt24 = false; applyFmt(); });
+    $("fmt24").addEventListener("click", function(){ state.fmt24 = true;  applyFmt(); });
+    $("themeBtn").addEventListener("click", function(){ state.theme = state.theme === "dark" ? "light" : "dark"; applyTheme(); });
+    $("langBtn").addEventListener("click", function(){
+      state.lang = state.lang === "ar" ? "en" : "ar";
+      try{ localStorage.setItem("kp-lang", state.lang); }catch(e){}
+      applyLang();
+    });
+    $("openPalette").addEventListener("click", openPalette);
+    $("openPanel").addEventListener("click", function(){ $("panel").classList.add("on"); $("scrim").classList.add("on"); });
+    $("scrim").addEventListener("click", function(){
+      $("panel").classList.remove("on"); $("scrim").classList.remove("on"); closePalette(); });
+    $("pq").addEventListener("input", function(){ buildPalette(this.value); });
+    $("pq").addEventListener("keydown", function(ev){
+      if(ev.key === "ArrowDown"){ ev.preventDefault(); moveSel(1); }
+      else if(ev.key === "ArrowUp"){ ev.preventDefault(); moveSel(-1); }
+      else if(ev.key === "Enter"){ ev.preventDefault(); openPaletteItem(pIdx); }
+      else if(ev.key === "Escape"){ closePalette(); }
+    });
+    document.addEventListener("keydown", function(ev){
+      if((ev.ctrlKey||ev.metaKey) && (ev.key === "k" || ev.key === "K")){ ev.preventDefault(); openPalette(); }
+      else if(ev.key === "Escape"){ closePalette(); $("panel").classList.remove("on"); $("scrim").classList.remove("on"); }
+    });
+
+    getJSON("portal-data.json", 8000).then(function(m){
+      state.manifest = m; renderAll(); loadPrayer();
+    }).catch(function(){
+      $("sections").innerHTML = '<div class="sec"><div class="sechead"><h2>'+esc(t("المنيفست غير متاح","Manifest unavailable"))+'</h2></div>'+
+        '<p class="meta">'+esc(t("تعذّر تحميل portal-data.json — آخر تحقق ","Could not load portal-data.json — last verified "))+
+        esc(fmtDateTime(new Date().toISOString()))+'</p></div>';
+    });
+
+    Promise.all([
+      getJSON(BASE+"data.json", 6500).catch(function(){ return null; }),
+      getJSON(BASE+"sidebar.json", 6500).catch(function(){ return null; }),
+      getJSON(BASE+"projects.json", 6500).catch(function(){ return null; })
+    ]).then(function(res){
+      state.data = res[0] || FALLBACK.data;
+      state.alerts = ((res[1] && res[1].alerts) ? res[1].alerts : FALLBACK.alerts)
+        .filter(function(a){ return a && a.status !== "cancelled"; });
+      state.projects = res[2] || FALLBACK.projects;
+      state.live = !!res[0];
+      renderRates(); renderAlerts(); renderFocus();
+    });
+
+    applyLang();
+  }
+
+  if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
 })();
 </script>
 </body>
