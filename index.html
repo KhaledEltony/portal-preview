@@ -395,8 +395,7 @@ html[data-theme="light"] .focus .fc{background:linear-gradient(160deg,rgba(245,1
     for(var i=0;i<m.categories.length;i++){ if(m.categories[i].id===id) return m.categories[i]; }
     return {name_ar:id,name_en:id}; }
   function lastUpd(s){
-    if(!s || !s.last_updated) return t("آخر تحديث: غير متاح","Last updated: n/a");
-    return t("آخر تحديث ","Updated ") + (fmtDate(s.last_updated)||"") + " " + (fmtHM(s.last_updated)||"");
+    return t("آخر تحديث غير معروف","Last update unknown");
   }
 
   /* ---------- cards ---------- */
@@ -450,7 +449,7 @@ html[data-theme="light"] .focus .fc{background:linear-gradient(160deg,rgba(245,1
     m.categories.forEach(function(cat){
       var cards = m.cards.filter(function(c){ return c.category === cat.id; });
       if(!cards.length) return;
-      var gridCls = cards.length >= 4 ? "g4" : (cards.length === 3 ? "g3" : ("g2"));
+      var gridCls = cards.length >= 4 ? "g4" : (cards.length === 3 ? "g3" : (cards.length === 2 ? "g2" : "g1"));
       html += '<section class="sec"><div class="sechead"><h2>'+esc(t(cat.name_ar,cat.name_en))+'</h2>'+
         '<span class="n">'+cards.length+'</span><span class="ln"></span></div>'+
         '<div class="grid '+gridCls+'">'+cards.map(function(c){
