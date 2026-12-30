@@ -108,7 +108,8 @@
       "merge_group": null,
       "icon": "box",
       "tone": "cy",
-      "last_updated_kind": "file-mtime"
+      "last_updated_kind": "file-mtime",
+      "code": "APP-07"
     },
     {
       "id": "sap-codes",
@@ -129,7 +130,8 @@
       "merge_group": null,
       "icon": "code",
       "tone": "in",
-      "last_updated_kind": "file-mtime"
+      "last_updated_kind": "file-mtime",
+      "code": "APP-09"
     },
     {
       "id": "stock-movement-live",
@@ -151,7 +153,8 @@
       "merge_group": "movement",
       "icon": "chart",
       "tone": "cy",
-      "last_updated_kind": "file-mtime"
+      "last_updated_kind": "file-mtime",
+      "code": "APP-08"
     },
     {
       "id": "warehouse-dashboard-excel",
@@ -172,7 +175,8 @@
       "merge_group": "movement",
       "icon": "sheet",
       "tone": "gr",
-      "last_updated_kind": "file-mtime"
+      "last_updated_kind": "file-mtime",
+      "code": "APP-10"
     },
     {
       "id": "shipments-report",
@@ -193,7 +197,8 @@
       "merge_group": null,
       "icon": "truck",
       "tone": "cy",
-      "last_updated_kind": "file-mtime"
+      "last_updated_kind": "file-mtime",
+      "code": "APP-01"
     },
     {
       "id": "salary-calculator",
@@ -214,7 +219,8 @@
       "merge_group": "salary",
       "icon": "calc",
       "tone": "cy",
-      "last_updated_kind": "file-mtime"
+      "last_updated_kind": "file-mtime",
+      "code": "APP-04"
     },
     {
       "id": "overtime-app",
@@ -235,7 +241,8 @@
       "merge_group": "salary",
       "icon": "clock",
       "tone": "gr",
-      "last_updated_kind": "file-mtime"
+      "last_updated_kind": "file-mtime",
+      "code": "APP-05"
     },
     {
       "id": "overtime-excel",
@@ -256,7 +263,8 @@
       "merge_group": "salary",
       "icon": "upload",
       "tone": "in",
-      "last_updated_kind": "file-mtime"
+      "last_updated_kind": "file-mtime",
+      "code": "APP-06"
     },
     {
       "id": "projects-map",
@@ -277,7 +285,8 @@
       "merge_group": null,
       "icon": "nodes",
       "tone": "in",
-      "last_updated_kind": "file-mtime"
+      "last_updated_kind": "file-mtime",
+      "code": "APP-03"
     },
     {
       "id": "github-report",
@@ -298,7 +307,8 @@
       "merge_group": null,
       "icon": "github",
       "tone": "cy",
-      "last_updated_kind": "file-mtime"
+      "last_updated_kind": "file-mtime",
+      "code": "APP-14"
     },
     {
       "id": "calendar-prayer",
@@ -317,7 +327,8 @@
       "merge_group": null,
       "icon": "calendar",
       "tone": "cy",
-      "last_updated_kind": "file-mtime"
+      "last_updated_kind": "file-mtime",
+      "code": "calendar-prayer"
     },
     {
       "id": "receipts-archive",
@@ -338,7 +349,8 @@
       "merge_group": null,
       "icon": "inbox",
       "tone": "am",
-      "last_updated_kind": null
+      "last_updated_kind": null,
+      "code": "APP-13"
     },
     {
       "id": "ncr-form",
@@ -360,7 +372,8 @@
       "merge_group": null,
       "icon": "alert",
       "tone": "am",
-      "last_updated_kind": null
+      "last_updated_kind": null,
+      "code": "APP-11"
     }
   ],
   "cards": [
