@@ -301,6 +301,18 @@ html[data-theme="light"] .hiddenbar{background:linear-gradient(160deg,rgba(245,1
 .hiddenbar .acts button{padding:7px 10px;border-radius:11px;border:1px solid var(--border);
   background:var(--card);font-size:10.5px;font-weight:800;color:var(--muted)}
 .hiddenbar .acts button:hover{color:var(--ink);border-color:var(--border2)}
+
+/* ---- copy reference + ask Noor ---- */
+.actsrow{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.mini{font-size:10.5px;font-weight:800;padding:5px 9px;border-radius:9px;border:1px solid var(--border);background:rgba(255,255,255,.04);color:var(--muted);display:inline-flex;align-items:center;gap:4px;cursor:pointer;font-family:inherit}
+.mini:hover{color:var(--cyan);border-color:rgba(0,210,255,.35)}
+.mini.ok{color:var(--green);border-color:rgba(16,185,129,.45);background:rgba(16,185,129,.10)}
+.mini.ask{color:var(--cyan);border-color:rgba(0,210,255,.30);background:rgba(0,210,255,.08);text-decoration:none}
+html[data-theme="light"] .mini{background:rgba(16,24,40,.03)}
+.cardbox{display:flex;flex-direction:column}
+.cardbox>.card{flex:1 1 auto}
+.card.hl{animation:hlpulse 1.05s ease-in-out 3}
+@keyframes hlpulse{0%,100%{box-shadow:0 0 0 0 rgba(0,210,255,0)}50%{box-shadow:0 0 0 2px rgba(0,210,255,.9) inset}}
 </style>
 </head>
 <body>
@@ -478,6 +490,36 @@ html[data-theme="light"] .hiddenbar{background:linear-gradient(160deg,rgba(245,1
     return OV.replaced[slotId] ? '<span class="tag rep">'+esc(t("مستبدل","Replaced"))+'</span>' : "";
   }
 
+  var SIGNAL = "https://signal.me/#p/+16504449169";
+  function refCode(s, tabName){
+    var code = s.code || s.id, nm = tabName || t(s.name_ar, s.name_en);
+    return tabName ? (code + "/" + tabName) : (code + " · " + nm);
+  }
+  function actsRow(s, tabName){
+    return '<div class="actsrow">'+
+      '<button type="button" class="mini" data-copyref="'+esc(refCode(s, tabName))+'">'+esc(t("انسخ مرجع","Copy reference"))+'</button>'+
+      '<a class="mini ask" href="'+SIGNAL+'" target="_blank" rel="noopener noreferrer">'+esc(t("اسأل نور","Ask Noor"))+'</a></div>';
+  }
+  function doCopy(btn){
+    var text = "بخصوص " + btn.getAttribute("data-copyref") + " — ";
+    var old = btn.getAttribute("data-label") || btn.textContent;
+    btn.setAttribute("data-label", old);
+    function done(){
+      btn.textContent = t("اتنسخ","Copied"); btn.classList.add("ok");
+      setTimeout(function(){ btn.textContent = old; btn.classList.remove("ok"); }, 2000);
+    }
+    try{
+      var ta=document.createElement("textarea"); ta.value=text; ta.style.position="fixed";
+      ta.style.opacity="0"; ta.setAttribute("readonly","");
+      document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, text.length);
+      document.execCommand("copy"); document.body.removeChild(ta);
+    }catch(e){}
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      try{ navigator.clipboard.writeText(text).then(function(){}, function(){}); }catch(e){}
+    }
+    done();
+  }
+
   /* ---------- cards ---------- */
   function prayerBlock(){
     return '<div class="pray" id="pray">'+
@@ -498,13 +540,13 @@ html[data-theme="light"] .hiddenbar{background:linear-gradient(160deg,rgba(245,1
     var body = '<h3>'+esc(t(s.name_ar,s.name_en))+'</h3><p>'+esc(t(s.desc_ar,s.desc_en))+'</p>';
     if(s.id === "calendar-prayer") body += prayerBlock();
     if(isDraft){
-      return '<div class="card dis" id="card-'+esc(card.id)+'">'+head+body+
+      return '<div class="cardbox" data-code="'+esc(s.code||s.id)+'"><div class="card dis" id="card-'+esc(card.id)+'">'+head+body+
         '<div class="soon"><svg viewBox="0 0 24 24"><path d="M12 8v4M12 16h.02"></path><circle cx="12" cy="12" r="8.4"></circle></svg>'+
         esc(t("قيد التنفيذ — مش متاح للفتح","In progress — not openable yet"))+'</div>'+
-        '<div class="foot"><span>'+esc(lastUpd(s))+'</span><span class="meta">'+esc(t("لسه مش متبني","Not built yet"))+'</span></div></div>';
+        '<div class="foot"><span>'+esc(lastUpd(s))+'</span><span class="meta">'+esc(t("لسه مش متبني","Not built yet"))+'</span></div></div>'+actsRow(s)+'</div>';
     }
-    return '<a class="card" id="card-'+esc(card.id)+'" href="'+esc(s.entry_url)+'" target="_blank" rel="noopener">'+head+body+
-      '<div class="foot"><span>'+esc(lastUpd(s))+'</span><span class="go">'+esc(t(s.action_label_ar,s.action_label_en))+' ‹</span></div></a>';
+    return '<div class="cardbox" data-code="'+esc(s.code||s.id)+'"><a class="card" id="card-'+esc(card.id)+'" href="'+esc(s.entry_url)+'" target="_blank" rel="noopener">'+head+body+
+      '<div class="foot"><span>'+esc(lastUpd(s))+'</span><span class="go">'+esc(t(s.action_label_ar,s.action_label_en))+' ‹</span></div></a>'+actsRow(s)+'</div>';
   }
 
   function cardTabs(card){
@@ -516,20 +558,21 @@ html[data-theme="light"] .hiddenbar{background:linear-gradient(160deg,rgba(245,1
       slots.map(function(slot,i){
         var s = effSys(slot) || sysById(slot);
         return '<span class="tabwrap"><button type="button" role="tab" aria-pressed="'+(i===0?"true":"false")+
-          '" data-slot="'+esc(slot)+'" data-i="'+i+'" data-url="'+esc(s.entry_url)+'" data-name="'+esc(t(s.name_ar,s.name_en))+
+          '" data-code="'+esc(s.code||s.id)+'" data-slot="'+esc(slot)+'" data-i="'+i+'" data-url="'+esc(s.entry_url)+'" data-name="'+esc(t(s.name_ar,s.name_en))+
           '" data-desc="'+esc(t(s.desc_ar,s.desc_en))+'" data-upd="'+esc(lastUpd(s))+'" data-act="'+esc(t(s.action_label_ar,s.action_label_en))+'">'+
           esc(t(s.name_ar,s.name_en))+'</button>'+
           '<button type="button" class="kb" data-kebab="'+esc(slot)+'" data-card="'+esc(card.id)+'" aria-label="خيارات">⋯</button></span>';
       }).join("")+'</div>';
-    return '<div class="card" id="card-'+esc(card.id)+'">'+
+    return '<div class="cardbox" data-code="'+esc(first.code||first.id)+'"><div class="card" id="card-'+esc(card.id)+'">'+
       '<div class="ch">'+icon(first.icon,first.tone)+'<div class="rt">'+repTag(slots[0])+statusTag("active")+
       kebab('data-kebab-card="'+esc(card.id)+'"','خيارات الكارت')+'</div></div>'+
       '<h3>'+esc(t(card.title_ar||first.name_ar, card.title_en||first.name_en))+'</h3>'+
       tabs+
       '<p id="desc-'+esc(card.id)+'">'+esc(t(first.desc_ar,first.desc_en))+'</p>'+
+      '<div id="acts-'+esc(card.id)+'">'+actsRow(first)+'</div>'+
       '<div class="foot"><span id="upd-'+esc(card.id)+'">'+esc(lastUpd(first))+'</span>'+
       '<a class="go" id="act-'+esc(card.id)+'" href="'+esc(first.entry_url)+'" target="_blank" rel="noopener">'+
-      esc(t(first.action_label_ar,first.action_label_en))+' ‹</a></div></div>';
+      esc(t(first.action_label_ar,first.action_label_en))+' ‹</a></div></div></div>';
   }
 
   function renderSections(){
@@ -566,6 +609,12 @@ html[data-theme="light"] .hiddenbar{background:linear-gradient(160deg,rgba(245,1
           $("upd-"+cardId).textContent  = btn.getAttribute("data-upd");
           var a = $("act-"+cardId); a.setAttribute("href", btn.getAttribute("data-url"));
           a.textContent = btn.getAttribute("data-act") + " ‹";
+          var sys = sysById(btn.getAttribute("data-slot")) || {};
+          var acts = $("acts-"+cardId);
+          if(acts){ acts.innerHTML = actsRow(sys, btn.getAttribute("data-name")); }
+          var boxEl = document.getElementById("card-"+cardId);
+          if(boxEl && boxEl.parentNode && boxEl.parentNode.className.indexOf("cardbox")>-1){
+            boxEl.parentNode.setAttribute("data-code", sys.code || sys.id || ""); }
         });
       });
     });
@@ -915,9 +964,23 @@ html[data-theme="light"] .hiddenbar{background:linear-gradient(160deg,rgba(245,1
     renderMeta(); renderRates();
   }
 
+  function hashHighlight(){
+    var hh = (location.hash || "").replace(/^#/, "").trim();
+    if(!hh) return;
+    var key = hh.split("/")[0].toUpperCase();
+    var el = document.querySelector('[data-code="'+key.replace(/"/g,"")+'"]');
+    if(!el) return;
+    var cardEl = el.querySelector(".card") || el;
+    cardEl.classList.add("hl");
+    try{ cardEl.scrollIntoView({block:"center"}); }catch(e){}
+    setTimeout(function(){ cardEl.classList.remove("hl"); }, 3400);
+  }
+
   function boot(){
     readPrefs(); loadOV(); applyTheme(); applyFmt();
     document.addEventListener("click", function(ev){
+      var cr = ev.target.closest ? ev.target.closest("[data-copyref]") : null;
+      if(cr){ ev.preventDefault(); ev.stopPropagation(); doCopy(cr); return; }
       var k = ev.target.closest ? ev.target.closest("[data-kebab]") : null;
       if(k){ ev.preventDefault(); ev.stopPropagation(); openMenu(k.getAttribute("data-kebab"), k.getAttribute("data-card")); return; }
       var kc = ev.target.closest ? ev.target.closest("[data-kebab-card]") : null;
@@ -962,7 +1025,7 @@ html[data-theme="light"] .hiddenbar{background:linear-gradient(160deg,rgba(245,1
     });
 
     getJSON("portal-data.json", 8000).then(function(m){
-      state.manifest = m; renderAll(); loadPrayer();
+      state.manifest = m; renderAll(); loadPrayer(); hashHighlight();
     }).catch(function(){
       $("sections").innerHTML = '<div class="sec"><div class="sechead"><h2>'+esc(t("المنيفست غير متاح","Manifest unavailable"))+'</h2></div>'+
         '<p class="meta">'+esc(t("تعذّر تحميل portal-data.json — آخر تحقق ","Could not load portal-data.json — last verified "))+
@@ -983,6 +1046,7 @@ html[data-theme="light"] .hiddenbar{background:linear-gradient(160deg,rgba(245,1
     });
 
     applyLang();
+    window.addEventListener("hashchange", hashHighlight);
   }
 
   if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
