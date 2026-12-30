@@ -551,7 +551,7 @@ html[data-theme="light"] .focus .fc{background:linear-gradient(160deg,rgba(245,1
     try{
       h = new Intl.DateTimeFormat(ar?"ar-SA-u-ca-islamic-umalqura-nu-latn":"en-US-u-ca-islamic-umalqura",
         {day:"numeric",month:"long",year:"numeric",timeZone:"Asia/Baghdad"}).format(now);
-      h = h.replace(/\s*هـ\s*$/,"") + (ar?" هـ":" AH");
+      h = h.replace(/\s*(هـ|AH)\s*$/,"") + (ar?" هـ":" AH");
     }catch(e){ h = NA(); }
     $("vDate").textContent = g; $("tHijri").textContent = h;
   }
