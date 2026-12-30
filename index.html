@@ -254,6 +254,53 @@ html[data-theme="light"] .focus .fc{background:linear-gradient(160deg,rgba(245,1
 @media(max-width:1080px){ .g3{grid-template-columns:repeat(2,1fr)} .focus{grid-template-columns:1fr} }
 @media(max-width:720px){ .g3,.g2,.g1,.focus{grid-template-columns:1fr}
   footer{flex-direction:column;align-items:flex-start;gap:8px} .crumb{order:3;flex-wrap:wrap} }
+
+/* ===== overrides: kebab menu, toast, hidden bar ===== */
+.ch .rt{display:flex;align-items:center;gap:6px}
+.kebab{width:26px;height:26px;border-radius:9px;border:1px solid var(--border);background:rgba(255,255,255,.05);
+  color:var(--muted);font-size:13px;font-weight:800;line-height:1;display:grid;place-items:center;flex:0 0 auto}
+html[data-theme="light"] .kebab{background:rgba(16,24,40,.05)}
+.kebab:hover{color:var(--cyan);border-color:rgba(0,210,255,.32)}
+.tabs .tabwrap{display:inline-flex;align-items:center;gap:1px;border-radius:8px}
+.tabs .tabwrap .kb{width:20px;height:20px;border-radius:7px;font-size:11px;font-weight:800;color:var(--dim);
+  display:grid;place-items:center}
+.tabs .tabwrap .kb:hover{color:var(--cyan);background:rgba(0,210,255,.10)}
+.tag.rep{color:var(--indigo);background:rgba(124,140,248,.12);border:1px solid rgba(124,140,248,.26)}
+.menu{position:fixed;z-index:70;left:50%;top:50%;transform:translate(-50%,-50%);width:min(440px,calc(100% - 24px));
+  background:var(--card);border:1px solid var(--border2);border-radius:20px;padding:16px;
+  box-shadow:0 30px 70px rgba(0,0,0,.6);display:none;max-height:86vh;overflow:auto}
+.menu.on{display:block}
+.menu h3{margin:0 0 3px;font-size:14px;font-weight:800}
+.menu .sub2{margin:0 0 12px;font-size:11px;font-weight:600;color:var(--muted)}
+.menu .opt{display:flex;align-items:center;gap:9px;width:100%;padding:11px 12px;border-radius:12px;
+  border:1px solid var(--border);background:var(--card2);margin-bottom:7px;font-size:12px;font-weight:800;text-align:start}
+.menu .opt:hover{border-color:var(--border2)}
+.menu .opt.warn{color:var(--amber);border-color:rgba(245,158,11,.30)}
+.menu .list{max-height:38vh;overflow:auto;display:flex;flex-direction:column;gap:6px;margin:2px 0 8px}
+.menu .list button{display:flex;align-items:center;gap:8px;padding:9px 10px;border-radius:11px;
+  border:1px solid var(--border);background:var(--card2);font-size:11.5px;font-weight:700;text-align:start}
+.menu .list button:hover{border-color:var(--border2)}
+.menu .list .id2{font-family:ui-monospace,Menlo,monospace;font-size:9.5px;color:var(--dim)}
+.menu .x2{position:absolute;inset-inline-start:12px;top:12px;width:26px;height:26px;border-radius:50%;
+  background:rgba(255,255,255,.07);display:grid;place-items:center;font-size:12px;color:var(--muted)}
+.toast{position:fixed;z-index:80;inset-inline:0;bottom:16px;margin:0 auto;width:max-content;max-width:calc(100% - 20px);
+  display:none;align-items:center;gap:10px;padding:10px 13px;border-radius:14px;background:#101827;
+  border:1px solid var(--border2);box-shadow:0 14px 40px rgba(0,0,0,.5);font-size:11.5px;font-weight:700}
+html[data-theme="light"] .toast{background:#fff}
+.toast.on{display:flex}
+.toast button{color:var(--cyan);font-weight:800;font-size:11.5px;white-space:nowrap}
+.hiddenbar{margin-top:20px;border:1px solid rgba(245,158,11,.24);border-radius:18px;padding:12px 14px;
+  background:linear-gradient(160deg,rgba(245,158,11,.07),rgba(18,24,38,.5))}
+html[data-theme="light"] .hiddenbar{background:linear-gradient(160deg,rgba(245,158,11,.08),#fff)}
+.hiddenbar h2{margin:0 0 8px;font-size:12px;font-weight:800;color:var(--amber);display:flex;align-items:center;gap:7px}
+.hiddenbar .row{display:flex;align-items:center;gap:8px;justify-content:space-between;padding:7px 0;
+  border-bottom:1px solid var(--border);font-size:11.5px;font-weight:700}
+.hiddenbar .row:last-child{border-bottom:0}
+.hiddenbar .row button{font-size:10.5px;font-weight:800;color:var(--cyan)}
+.hiddenbar .acts{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.hiddenbar .acts button{padding:7px 10px;border-radius:11px;border:1px solid var(--border);
+  background:var(--card);font-size:10.5px;font-weight:800;color:var(--muted)}
+.hiddenbar .acts button:hover{color:var(--ink);border-color:var(--border2)}
 </style>
 </head>
 <body>
@@ -304,6 +351,7 @@ html[data-theme="light"] .focus .fc{background:linear-gradient(160deg,rgba(245,1
   <div class="focus" id="focusRow" hidden></div>
   <div id="sections"></div>
   <div id="archiveWrap"></div>
+  <div id="hiddenWrap"></div>
 
   <footer>
     <span>Design by Khaled Eltony · <span data-ar="مدعوم بوكيل الذكاء الاصطناعي ٢٠٢٦" data-en="Powered by the AI agent 2026">مدعوم بوكيل الذكاء الاصطناعي ٢٠٢٦</span></span>
@@ -317,6 +365,8 @@ html[data-theme="light"] .focus .fc{background:linear-gradient(160deg,rgba(245,1
 </div>
 
 <div class="scrim" id="scrim"></div>
+<div class="menu" id="menu" role="dialog" aria-label="خيارات"></div>
+<div class="toast" id="toast"><span id="toastMsg"></span><button type="button" id="toastUndo">تراجع</button></div>
 
 <aside class="panel" id="panel" aria-label="التنبيهات">
   <h3><span data-ar="التنبيهات" data-en="Alerts">التنبيهات</span> <span id="panelCount">(0)</span></h3>
@@ -407,11 +457,44 @@ html[data-theme="light"] .focus .fc{background:linear-gradient(160deg,rgba(245,1
       '</div><p class="meta" id="prayNote">'+esc(t("مواقيت بغداد · تُحدَّث تلقائيًا","Baghdad timings · auto"))+'</p>';
   }
 
+  /* ---------- overrides (local only) ---------- */
+  var OV = { hidden: [], replaced: {} };
+  var OV_KEY = "kp-overrides";
+  function loadOV(){
+    try{
+      var raw = localStorage.getItem(OV_KEY);
+      if(raw){ var o = JSON.parse(raw) || {};
+        OV.hidden = Array.isArray(o.hidden) ? o.hidden.filter(function(x){ return typeof x === "string"; }) : [];
+        OV.replaced = (o.replaced && typeof o.replaced === "object") ? o.replaced : {}; }
+    }catch(e){ OV = { hidden: [], replaced: {} }; }
+  }
+  function saveOV(){ try{ localStorage.setItem(OV_KEY, JSON.stringify(OV)); }catch(e){} }
+  function isHidden(id){ return OV.hidden.indexOf(id) !== -1; }
+  function effSys(slotId){ return sysById(OV.replaced[slotId] || slotId) || sysById(slotId); }
+  function kebab(attrs, label){
+    return '<button type="button" class="kebab" '+attrs+' aria-label="'+esc(label||"خيارات")+'">⋯</button>';
+  }
+  function repTag(slotId){
+    return OV.replaced[slotId] ? '<span class="tag rep">'+esc(t("مستبدل","Replaced"))+'</span>' : "";
+  }
+
+  /* ---------- cards ---------- */
+  function prayerBlock(){
+    return '<div class="pray" id="pray">'+
+      ["Fajr|الفجر|Fajr","Dhuhr|الظهر|Dhuhr","Asr|العصر|Asr","Maghrib|المغرب|Maghrib","Isha|العشاء|Isha"]
+      .map(function(x){ var p=x.split("|");
+        return '<div><span class="k">'+esc(t(p[1],p[2]))+'</span><span class="v" data-p="'+p[0]+'">'+esc(NA())+'</span></div>'; }).join("")+
+      '</div><p class="meta" id="prayNote">'+esc(t("مواقيت بغداد · تُحدَّث تلقائيًا","Baghdad timings · auto"))+'</p>';
+  }
+
   function cardSingle(card){
-    var s = sysById(card.system); if(!s) return "";
+    var slot = card.system, orig = sysById(slot);
+    if(!orig || isHidden(slot)) return "";
+    var s = effSys(slot);
+    if(!s) return "";
     var isDraft = s.status === "draft";
-    var tag = statusTag(s.status);
-    var head = '<div class="ch">'+icon(s.icon,s.tone)+tag+'</div>';
+    var head = '<div class="ch">'+icon(s.icon,s.tone)+'<div class="rt">'+repTag(slot)+statusTag(s.status)+
+      kebab('data-kebab="'+esc(slot)+'" data-card="'+esc(card.id)+'"')+'</div></div>';
     var body = '<h3>'+esc(t(s.name_ar,s.name_en))+'</h3><p>'+esc(t(s.desc_ar,s.desc_en))+'</p>';
     if(s.id === "calendar-prayer") body += prayerBlock();
     if(isDraft){
@@ -425,16 +508,22 @@ html[data-theme="light"] .focus .fc{background:linear-gradient(160deg,rgba(245,1
   }
 
   function cardTabs(card){
-    var list = card.systems.map(sysById).filter(Boolean);
-    if(!list.length) return "";
-    var first = list[0];
+    var slots = card.systems.filter(function(id){ return sysById(id) && !isHidden(id); });
+    if(!slots.length) return "";
+    var first = effSys(slots[0]);
+    if(!first) return "";
     var tabs = '<div class="tabs" role="tablist" data-card="'+esc(card.id)+'">'+
-      list.map(function(s,i){ return '<button type="button" role="tab" aria-pressed="'+(i===0?"true":"false")+
-        '" data-i="'+i+'" data-url="'+esc(s.entry_url)+'" data-name="'+esc(t(s.name_ar,s.name_en))+
-        '" data-desc="'+esc(t(s.desc_ar,s.desc_en))+'" data-upd="'+esc(lastUpd(s))+'" data-act="'+esc(t(s.action_label_ar,s.action_label_en))+'">'+
-        esc(t(s.name_ar,s.name_en))+'</button>'; }).join("")+'</div>';
+      slots.map(function(slot,i){
+        var s = effSys(slot) || sysById(slot);
+        return '<span class="tabwrap"><button type="button" role="tab" aria-pressed="'+(i===0?"true":"false")+
+          '" data-slot="'+esc(slot)+'" data-i="'+i+'" data-url="'+esc(s.entry_url)+'" data-name="'+esc(t(s.name_ar,s.name_en))+
+          '" data-desc="'+esc(t(s.desc_ar,s.desc_en))+'" data-upd="'+esc(lastUpd(s))+'" data-act="'+esc(t(s.action_label_ar,s.action_label_en))+'">'+
+          esc(t(s.name_ar,s.name_en))+'</button>'+
+          '<button type="button" class="kb" data-kebab="'+esc(slot)+'" data-card="'+esc(card.id)+'" aria-label="خيارات">⋯</button></span>';
+      }).join("")+'</div>';
     return '<div class="card" id="card-'+esc(card.id)+'">'+
-      '<div class="ch">'+icon(first.icon,first.tone)+statusTag("active")+'</div>'+
+      '<div class="ch">'+icon(first.icon,first.tone)+'<div class="rt">'+repTag(slots[0])+statusTag("active")+
+      kebab('data-kebab-card="'+esc(card.id)+'"','خيارات الكارت')+'</div></div>'+
       '<h3>'+esc(t(card.title_ar||first.name_ar, card.title_en||first.name_en))+'</h3>'+
       tabs+
       '<p id="desc-'+esc(card.id)+'">'+esc(t(first.desc_ar,first.desc_en))+'</p>'+
@@ -463,14 +552,15 @@ html[data-theme="light"] .focus .fc{background:linear-gradient(160deg,rgba(245,1
     }
     $("sections").innerHTML = html;
     bindTabs();
+    renderHiddenBar();
   }
 
   function bindTabs(){
     Array.prototype.forEach.call(document.querySelectorAll(".tabs"),function(box){
       var cardId = box.getAttribute("data-card");
-      Array.prototype.forEach.call(box.querySelectorAll("button"),function(btn){
+      Array.prototype.forEach.call(box.querySelectorAll('[role="tab"]'),function(btn){
         btn.addEventListener("click",function(){
-          Array.prototype.forEach.call(box.querySelectorAll("button"),function(b){
+          Array.prototype.forEach.call(box.querySelectorAll('[role="tab"]'),function(b){
             b.setAttribute("aria-pressed", b===btn ? "true" : "false"); });
           $("desc-"+cardId).textContent = btn.getAttribute("data-desc");
           $("upd-"+cardId).textContent  = btn.getAttribute("data-upd");
@@ -664,6 +754,149 @@ html[data-theme="light"] .focus .fc{background:linear-gradient(160deg,rgba(245,1
     tick();
   }
 
+  /* ---------- hide / replace / restore ---------- */
+  function snapshot(){ return JSON.parse(JSON.stringify(OV)); }
+  function restoreSnap(snap){ OV = snap; saveOV(); renderAll(); }
+
+  function toast(msg, undo){
+    var el = $("toast");
+    $("toastMsg").textContent = msg;
+    $("toastUndo").style.display = undo ? "inline" : "none";
+    $("toastUndo").onclick = function(){ if(undo) undo(); el.classList.remove("on"); };
+    el.classList.add("on");
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function(){ el.classList.remove("on"); }, 7000);
+  }
+
+  function applyHide(slots, label){
+    var snap = snapshot();
+    slots.forEach(function(id){ if(OV.hidden.indexOf(id) === -1) OV.hidden.push(id); });
+    saveOV(); renderAll(); closeMenu();
+    toast(t("اتخفت: ","Hidden: ") + label + " — " + t("العرض بس","display only"), function(){ restoreSnap(snap); toast(t("رجع زي الأول","Restored"), null); });
+  }
+  function applyReplace(slot, newId){
+    var snap = snapshot();
+    if(newId) OV.replaced[slot] = newId; else delete OV.replaced[slot];
+    saveOV(); renderAll(); closeMenu();
+    toast(newId ? t("تم الاستبدال","Replaced") : t("رجع الأصلي","Original restored"), function(){ restoreSnap(snap); });
+  }
+  function resetAll(){
+    var snap = snapshot();
+    OV = { hidden: [], replaced: {} }; saveOV(); renderAll();
+    toast(t("رجع الافتراضي","Defaults restored"), function(){ restoreSnap(snap); });
+  }
+  function clearStored(){
+    var snap = snapshot();
+    OV = { hidden: [], replaced: {} };
+    try{ localStorage.removeItem(OV_KEY); }catch(e){}
+    renderAll();
+    toast(t("اتمسح المحفوظ","Saved state cleared"), function(){ restoreSnap(snap); });
+  }
+  function exportOV(){
+    var payload = { exported_at:new Date().toISOString(), schema:"khaled-portal/overrides-1",
+      hidden:OV.hidden, replaced:OV.replaced,
+      hidden_names:OV.hidden.map(function(id){ var s=sysById(id); return s ? s.name_ar : id; }) };
+    var blob = new Blob([JSON.stringify(payload,null,2)],{type:"application/json"});
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "khaled-portal-overrides.json";
+    document.body.appendChild(a); a.click();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+    toast(t("اتصدّر الملف","Exported"), null);
+  }
+
+  function closeMenu(){
+    $("menu").classList.remove("on");
+    if(!$("panel").classList.contains("on") && !$("palette").classList.contains("on")) $("scrim").classList.remove("on");
+  }
+
+  var menuState = { slot:null, cardId:null, view:"main" };
+
+  function openMenu(slot, cardId){
+    menuState = { slot:slot, cardId:cardId||null, view:"main" };
+    renderMenu(); $("menu").classList.add("on"); $("scrim").classList.add("on");
+  }
+  function openCardMenu(cardId){
+    menuState = { slot:null, cardId:cardId, view:"card" };
+    renderMenu(); $("menu").classList.add("on"); $("scrim").classList.add("on");
+  }
+
+  function renderMenu(){
+    var m = $("menu"), html = "";
+    var s = menuState.slot ? effSys(menuState.slot) : null;
+    if(menuState.view === "card"){
+      var card = state.manifest.cards.filter(function(c){ return c.id === menuState.cardId; })[0];
+      var slots = card ? (card.systems || [card.system]) : [];
+      html += '<button type="button" class="x2" data-mclose>✕</button>'+
+        '<h3>'+esc(t("خيارات الكارت","Card options"))+'</h3>'+
+        '<p class="sub2">'+esc(t("الإخفاء والاستبدال على العرض بس — الأداة وصفحتها زي ما هي.","Hide and replace affect this view only. The tool and its page stay as they are."))+'</p>'+
+        '<button type="button" class="opt warn" data-mhidecard>'+esc(t("إخفاء الكارت كله من الوجهة","Hide the whole card"))+'</button>'+
+        '<div class="list">'+slots.map(function(id){ var x=effSys(id)||sysById(id);
+          return '<button type="button" data-mtab="'+esc(id)+'"><span>'+esc(x?t(x.name_ar,x.name_en):id)+'</span>'+
+          '<span class="id2">'+esc(id)+'</span></button>'; }).join("")+'</div>'+
+        '<p class="sub2">'+esc(t("اختار تاب لإخفائه أو استبداله","Pick a tab to hide or replace"))+'</p>';
+    } else if(menuState.view === "confirm"){
+      html += '<button type="button" class="x2" data-mclose>✕</button>'+
+        '<h3>'+esc(t("تأكيد الإخفاء","Confirm hide"))+'</h3>'+
+        '<p class="sub2">'+esc(t("هيتم إخفاء ","Hiding "))+'<b>'+esc(t(s.name_ar,s.name_en))+'</b> '+
+        esc(t("من الوجهة بس. الأداة وصفحتها شغالة زي ما هي، وتقدر ترجّعها في أي وقت.","from this view only. The tool and its page keep working, and you can restore it any time."))+'</p>'+
+        '<button type="button" class="opt warn" data-mdo-hide>'+esc(t("إخفاء","Hide"))+'</button>'+
+        '<button type="button" class="opt" data-mclose>'+esc(t("إلغاء","Cancel"))+'</button>';
+    } else if(menuState.view === "pick"){
+      var all = state.manifest.systems.filter(function(x){ return x.id !== (OV.replaced[menuState.slot]||menuState.slot); });
+      html += '<button type="button" class="x2" data-mclose>✕</button>'+
+        '<h3>'+esc(t("استبدال بأداة تانية","Replace with another tool"))+'</h3>'+
+        '<p class="sub2">'+esc(t("هيظهر مكان ","Will appear in place of "))+'<b>'+esc(t(s.name_ar,s.name_en))+'</b> '+
+        esc(t("في الوجهة بس — مفيش تغيير في المنيفست ولا في اللينكات.","in this view only. The manifest and links stay untouched."))+'</p>'+
+        '<div class="list">'+all.map(function(x){
+          return '<button type="button" data-mrep="'+esc(x.id)+'"><span>'+esc(t(x.name_ar,x.name_en))+'</span>'+
+          '<span class="id2">'+esc(x.id)+' · '+esc(x.status)+'</span></button>'; }).join("")+'</div>';
+    } else {
+      html += '<button type="button" class="x2" data-mclose>✕</button>'+
+        '<h3>'+esc(t(s.name_ar,s.name_en))+'</h3>'+
+        '<p class="sub2">'+esc(menuState.slot)+' · '+esc(t("الحالة ","status "))+(s?s.status:"")+'</p>'+
+        '<button type="button" class="opt warn" data-mhide>'+esc(t("إخفاء من الوجهة","Hide from this view"))+'</button>'+
+        '<button type="button" class="opt" data-mpick>'+esc(t("استبدال بأداة تانية","Replace with another tool"))+'</button>'+
+        (OV.replaced[menuState.slot] ? '<button type="button" class="opt" data-mrestore>'+esc(t("إرجاع الأصلي","Restore original"))+'</button>' : '');
+    }
+    m.innerHTML = html;
+    Array.prototype.forEach.call(m.querySelectorAll("[data-mclose]"),function(b){ b.onclick = closeMenu; });
+    var bh = m.querySelector("[data-mhide]"); if(bh) bh.onclick = function(){ menuState.view="confirm"; renderMenu(); };
+    var bh2 = m.querySelector("[data-mhidecard]"); if(bh2) bh2.onclick = function(){
+      var card = state.manifest.cards.filter(function(c){ return c.id === menuState.cardId; })[0];
+      var slots = card ? (card.systems || [card.system]) : [];
+      var label = card ? t(card.title_ar||"", card.title_en||"") : t("الكارت","card");
+      applyHide(slots, label || t("الكارت","card"));
+    };
+    var bdo = m.querySelector("[data-mdo-hide]"); if(bdo) bdo.onclick = function(){
+      applyHide([menuState.slot], t(s.name_ar,s.name_en));
+    };
+    var bp = m.querySelector("[data-mpick]"); if(bp) bp.onclick = function(){ menuState.view="pick"; renderMenu(); };
+    var br = m.querySelector("[data-mrestore]"); if(br) br.onclick = function(){ applyReplace(menuState.slot, null); };
+    Array.prototype.forEach.call(m.querySelectorAll("[data-mrep]"),function(b){ b.onclick = function(){ applyReplace(menuState.slot, b.getAttribute("data-mrep")); }; });
+    Array.prototype.forEach.call(m.querySelectorAll("[data-mtab]"),function(b){ b.onclick = function(){ openMenu(b.getAttribute("data-mtab"), menuState.cardId); }; });
+  }
+
+  function renderHiddenBar(){
+    var wrap = $("hiddenWrap");
+    if(!wrap) return;
+    var hid = OV.hidden.filter(function(id){ return sysById(id); });
+    var reps = Object.keys(OV.replaced || {}).filter(function(slot){ return sysById(slot); });
+    if(!hid.length && !reps.length){ wrap.innerHTML = ""; return; }
+    var rows = hid.map(function(id){ var s=sysById(id);
+      return '<div class="row"><span>'+esc(t(s.name_ar,s.name_en))+' <span class="id2" style="font-family:ui-monospace,Menlo,monospace;font-size:9.5px;color:var(--dim)">'+esc(id)+'</span></span>'+
+        '<button type="button" data-restore="'+esc(id)+'">'+esc(t("إرجاع","Restore"))+'</button></div>'; }).join("");
+    var rrows = reps.map(function(slot){ var o=sysById(slot), n=sysById(OV.replaced[slot]);
+      return '<div class="row"><span>'+esc(t(o.name_ar,o.name_en))+' → '+esc(n?t(n.name_ar,n.name_en):"")+'</span>'+
+        '<button type="button" data-unrep="'+esc(slot)+'">'+esc(t("إرجاع الأصلي","Restore original"))+'</button></div>'; }).join("");
+    wrap.innerHTML = '<div class="hiddenbar"><h2>'+esc(t("مخفية","Hidden"))+' ('+hid.length+')</h2>'+
+      (rows || '<div class="row"><span>'+esc(t("مفيش عناصر مخفية","Nothing hidden"))+'</span></div>')+
+      (rrows ? '<h2 style="margin-top:10px">'+esc(t("مستبدلة","Replaced"))+' ('+reps.length+')</h2>'+rrows : '')+
+      '<div class="acts"><button type="button" data-reset>'+esc(t("إرجاع الافتراضي","Restore defaults"))+'</button>'+
+      '<button type="button" data-export>'+esc(t("تصدير","Export"))+'</button>'+
+      '<button type="button" data-clear>'+esc(t("مسح","Clear"))+'</button></div></div>';
+  }
+
   /* ---------- boot ---------- */
   function readPrefs(){
     try{
@@ -683,7 +916,24 @@ html[data-theme="light"] .focus .fc{background:linear-gradient(160deg,rgba(245,1
   }
 
   function boot(){
-    readPrefs(); applyTheme(); applyFmt();
+    readPrefs(); loadOV(); applyTheme(); applyFmt();
+    document.addEventListener("click", function(ev){
+      var k = ev.target.closest ? ev.target.closest("[data-kebab]") : null;
+      if(k){ ev.preventDefault(); ev.stopPropagation(); openMenu(k.getAttribute("data-kebab"), k.getAttribute("data-card")); return; }
+      var kc = ev.target.closest ? ev.target.closest("[data-kebab-card]") : null;
+      if(kc){ ev.preventDefault(); ev.stopPropagation(); openCardMenu(kc.getAttribute("data-kebab-card")); return; }
+      var rs = ev.target.closest ? ev.target.closest("[data-restore]") : null;
+      if(rs){ ev.preventDefault(); var snap=snapshot(); OV.hidden = OV.hidden.filter(function(x){ return x !== rs.getAttribute("data-restore"); });
+        saveOV(); renderAll(); toast(t("رجع","Restored"), function(){ restoreSnap(snap); }); return; }
+      var un = ev.target.closest ? ev.target.closest("[data-unrep]") : null;
+      if(un){ ev.preventDefault(); applyReplace(un.getAttribute("data-unrep"), null); return; }
+      var rz = ev.target.closest ? ev.target.closest("[data-reset]") : null;
+      if(rz){ ev.preventDefault(); resetAll(); return; }
+      var ex = ev.target.closest ? ev.target.closest("[data-export]") : null;
+      if(ex){ ev.preventDefault(); exportOV(); return; }
+      var cl = ev.target.closest ? ev.target.closest("[data-clear]") : null;
+      if(cl){ ev.preventDefault(); clearStored(); return; }
+    });
     tick(); setInterval(tick, 1000);
 
     $("fmt12").addEventListener("click", function(){ state.fmt24 = false; applyFmt(); });
@@ -697,7 +947,8 @@ html[data-theme="light"] .focus .fc{background:linear-gradient(160deg,rgba(245,1
     $("openPalette").addEventListener("click", openPalette);
     $("openPanel").addEventListener("click", function(){ $("panel").classList.add("on"); $("scrim").classList.add("on"); });
     $("scrim").addEventListener("click", function(){
-      $("panel").classList.remove("on"); $("scrim").classList.remove("on"); closePalette(); });
+      $("panel").classList.remove("on"); $("menu").classList.remove("on"); closePalette();
+      $("scrim").classList.remove("on"); });
     $("pq").addEventListener("input", function(){ buildPalette(this.value); });
     $("pq").addEventListener("keydown", function(ev){
       if(ev.key === "ArrowDown"){ ev.preventDefault(); moveSel(1); }
@@ -707,7 +958,7 @@ html[data-theme="light"] .focus .fc{background:linear-gradient(160deg,rgba(245,1
     });
     document.addEventListener("keydown", function(ev){
       if((ev.ctrlKey||ev.metaKey) && (ev.key === "k" || ev.key === "K")){ ev.preventDefault(); openPalette(); }
-      else if(ev.key === "Escape"){ closePalette(); $("panel").classList.remove("on"); $("scrim").classList.remove("on"); }
+      else if(ev.key === "Escape"){ closePalette(); closeMenu(); $("panel").classList.remove("on"); $("scrim").classList.remove("on"); }
     });
 
     getJSON("portal-data.json", 8000).then(function(m){
